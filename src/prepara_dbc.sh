@@ -3,7 +3,7 @@
 # leitor de .dbc compila no Linux). Precisa de: pip install pyreaddbc dbfread pandas pyarrow
 # Uso: BENCH_BR_DADOS=/caminho/dos/dados bash src/prepara_dbc.sh
 set -e
-D="${BENCH_BR_DADOS:-$(dirname "$0")/../../../05_Dados_e_Modelos/Benchmark_Saude_BR}/brutos"
+D="${BENCH_BR_DADOS:-$(dirname "$0")/../../../../Labdaps_Dados/05_Dados_e_Modelos/Benchmark_Saude_BR}/brutos"
 S="$(dirname "$0")/dbc_para_parquet.py"
 python "$S" "$D/sinasc" "$D/sinasc/sinasc_sp.parquet" \
   DTNASC,PESO,IDADEMAE,ESTCIVMAE,ESCMAE2010,RACACORMAE,QTDFILVIVO,QTDFILMORT,QTDGESTANT,QTDPARTNOR,QTDPARTCES,GRAVIDEZ,CONSPRENAT,MESPRENAT,CODMUNRES

@@ -33,6 +33,9 @@ Repositório público: https://github.com/victorovanimarchetti/BR-HealthBench (p
 |---|---|
 | `docs/01_levantamento.md` | Levantamento: benchmarks existentes, estudos com AUROC, acesso às bases |
 | `docs/02_manuscrito.md` | Manuscrito do benchmark |
+| `docs/03_resumo_wce2027.md` | Resumo para o WCE 2027 (prazo 18/01/2027) |
+| `docs/04_busca/` | Busca da literatura e de benchmarks (protocolo, exports, triagem, avaliação do GitHub pelo código, conferência cega, resultado) |
+| `src/busca_literatura.py` | Roda as buscas no PubMed, arXiv, preprints (Europe PMC), anais da SBC, GitHub, Hugging Face e OpenML |
 | `src/tarefas.py` | Definição de cada coorte (inclusão, desfecho, preditores, período) |
 | `src/linhas_de_base.py` | Regressão logística, XGBoost e escores publicados, nos protocolos `cv` e `temporal` |
 | `src/baixa_dados.py` | Baixa os arquivos das fontes oficiais e confere tamanho e SHA-256 contra o manifesto |
@@ -44,7 +47,7 @@ Repositório público: https://github.com/victorovanimarchetti/BR-HealthBench (p
 ## Dados
 
 Os arquivos brutos e as coortes ficam fora do repositório, em
-`05_Dados_e_Modelos/Benchmark_Saude_BR/` (`brutos/` e `coortes/`). As bases são públicas e
+`D:/Labdaps_Dados/05_Dados_e_Modelos/Benchmark_Saude_BR/` (`brutos/` e `coortes/`), fora da sincronização do Drive. As bases são públicas e
 desidentificadas, mas trazem quase-identificadores (data de nascimento, município). Registros
 nunca são enviados a serviços de LLM. A licença do portal de dados abertos do Ministério da
 Saúde é CC BY-ND: o benchmark distribui o código e as regras, não arquivos derivados.
