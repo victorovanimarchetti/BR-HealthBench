@@ -1,0 +1,3 @@
+(all:Brazil OR all:Brazilian OR all:DATASUS OR all:SIVEP OR all:SINASC OR all:SINAN OR all:"SIH-SUS" OR all:"Unified Health System") AND (all:prediction OR all:predict OR all:predicting OR all:prognosis OR all:prognostic OR all:"machine learning" OR all:"deep learning" OR all:classifier OR all:"risk score") AND (all:health OR all:mortality OR all:patients OR all:hospital OR all:disease OR all:clinical OR all:births OR all:COVID OR all:tuberculosis OR all:dengue)
+Rodado em: 2026-12-13
+Registros: 154

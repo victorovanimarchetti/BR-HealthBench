@@ -26,6 +26,11 @@ Um estudo **entra como comparador** se cumpre os quatro:
    - (b) preditor que faz parte da definição do desfecho;
    - (c) reamostragem, seleção de variáveis ou imputação ajustadas antes da separação treino/teste.
 
+   **Não são vazamento** (decisão do Victor, 13/12/2026): escolher o modelo pelo desempenho no
+   teste; não ter bootstrap ou intervalo de confiança; desempenho só aparente (registrado como
+   tipo de validação); coorte restrita a casos encerrados (viés de seleção, registrado à parte).
+   Nenhum julgamento já feito usou escolha pelo teste ou falta de bootstrap como vazamento.
+
 **Triagem** (passo anterior aos quatro critérios): artigo original revisado por pares, desfecho
 binário no nível do indivíduo, modelo preditivo ou escore, AUROC ou estatística C relatada, dado
 brasileiro. Estudo só de fatores associados, sem AUROC, ou de previsão agregada (série temporal
@@ -149,3 +154,40 @@ A exportação é feita pelo Victor no navegador dele (o portal bloqueia acesso 
 **D3 (13/12/2026).** O export da BVS veio com todas as bases (3.994 registros), sem o filtro de
 base aplicado no portal. O filtro "LILACS" foi aplicado no arquivo, pelo campo DB do RIS (1.111
 registros). O arquivo bruto está em `exports/bvs_todas_bases_2026-12-13.ris`.
+
+
+**D4 (13/12/2026, depois de ver o resultado de PubMed e LILACS, por decisão do Victor).** Com zero
+estudos cumprindo os quatro critérios, a busca foi ampliada:
+
+1. **PubMed, dois blocos novos:** (i) Brasil + predição + menção a sistema de informação ou dado
+   público/secundário, **sem** exigir discriminação no resumo; (ii) estados e capitais brasileiras,
+   sem a palavra Brasil, + predição + discriminação. Strings no script (`pubmed_ampliacao`).
+2. **Novas bases:** arXiv (API), medRxiv e outros preprints (Europe PMC, fonte PPR) e anais da
+   SBC (SBC OpenLib: SBCAS, KDMiLe, BRACIS, SBBD), com os mesmos três blocos.
+3. **GitHub como base própria:** cada repositório é um registro. Entra se for análise de predição
+   binária individual com dado brasileiro **de saúde** e calcular AUROC, mesmo sem artigo
+   publicado (marcado à parte). Código aberto é automático; dado público e vazamento são julgados
+   pelo código.
+4. **Dado público em dois níveis:** (A) baixável sem cadastro nem aceite de termos (definição
+   original); (B) baixável por qualquer pessoa mediante cadastro gratuito ou aceite de termos
+   (Kaggle, FAPESP COVID-19 Data Sharing, FOSP, PhysioNet aberto). Dado "sob pedido", com aprovação
+   de projeto, continua não público. Tem de ser dado de saúde. Os dois níveis são relatados.
+5. **Conferência:** amostra dos julgamentos "sem código" e "com vazamento" relida por outro agente,
+   sem acesso ao julgamento anterior.
+
+### D5 — Execução da ampliação (13/12/2026)
+
+- **Bloco de estados e cidades triado duas vezes.** A primeira triagem excluiu como "fora do
+  Brasil" os resumos sem a palavra Brasil, o que anula o bloco. Os 138 registros desse lote foram
+  triados de novo com a regra correta.
+- **Acesso credenciado não é nível B.** Dados do PhysioNet que exigem treinamento e aprovação (por
+  exemplo, BRATECA) ficam como não públicos. Nível B é só cadastro gratuito ou aceite de termos.
+- **Visibilidade do repositório.** Os agentes usam o `gh` autenticado na conta do Victor e enxergam
+  repositórios privados dele. Código aberto passa a exigir `visibility = public`, conferido para
+  todo repositório que cumpre os critérios.
+- **Adjudicação da conferência cega.** Quando os dois julgamentos de vazamento divergem, o estudo
+  fica "incerto". A exceção é quando um dos revisores cita evidência inequívoca.
+- **Autoria própria.** Estudo do Victor que apareça na busca é marcado como autoria própria.
+- **Não são vazamento** (reforço da decisão de 13/12): escolher o modelo pelo teste e ajustar
+  hiperparâmetros numa amostra que se sobrepõe à validação cruzada.
+

@@ -1,0 +1,5 @@
+("Sao Paulo"[tiab] OR "Rio de Janeiro"[tiab] OR "Minas Gerais"[tiab] OR "Rio Grande do Sul"[tiab] OR Bahia[tiab] OR Pernambuco[tiab] OR Parana[tiab] OR Ceara[tiab] OR Goias[tiab] OR "Santa Catarina"[tiab] OR Amazonas[tiab] OR Para[tiab] OR "Espirito Santo"[tiab] OR "Porto Alegre"[tiab] OR "Belo Horizonte"[tiab] OR Recife[tiab] OR Salvador[tiab] OR Fortaleza[tiab] OR Curitiba[tiab] OR Brasilia[tiab] OR Manaus[tiab]) NOT (Brazil[tiab] OR Brazil[mh] OR Brazilian[tiab] OR SIVEP[tiab] OR SINASC[tiab] OR SINAN[tiab] OR DATASUS[tiab] OR "SIH-SUS"[tiab] OR "SIH/SUS"[tiab]) AND (predict*[tiab] OR prognos*[tiab] OR "machine learning"[tiab] OR "deep learning"[tiab] OR "risk score"[tiab] OR score[ti] OR nomogram[tiab] OR "risk model"[tiab]) AND (AUC[tiab] OR AUROC[tiab] OR "area under"[tiab] OR "C-statistic"[tiab] OR "C statistic"[tiab] OR "ROC"[tiab] OR "receiver operating"[tiab] OR "c-index"[tiab] OR discriminat*[tiab] OR "ROC Curve"[mh])
+
+Data final: 2026/12/13
+Rodado em: 2026-12-13
+Registros: 410

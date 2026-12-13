@@ -1,0 +1,3 @@
+SRC:PPR AND (Brazil OR Brazilian OR DATASUS OR SIVEP OR SINASC OR SINAN OR "SIH-SUS" OR "SIH/SUS") AND (predict* OR prognos* OR "machine learning" OR "deep learning" OR "risk score" OR nomogram OR "risk model") AND (AUC OR AUROC OR "area under" OR "C-statistic" OR "C statistic" OR ROC OR "receiver operating" OR "c-index" OR discriminat*) AND FIRST_PDATE:[1900-01-01 TO 2026-12-13]
+Rodado em: 2026-12-13
+Registros: 1207
