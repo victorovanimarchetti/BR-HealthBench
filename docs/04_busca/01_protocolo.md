@@ -131,4 +131,21 @@ AND (AUC[tiab] OR AUROC[tiab] OR "area under"[tiab] OR "C-statistic"[tiab] OR "C
  OR "ROC Curve"[mh])
 ```
 
-A LILACS recebe a mesma mudança: bloco de dados "Brasil OU nome de sistema".
+A LILACS recebe a mesma mudança: bloco de dados "Brasil OU nome de sistema". String em uso na
+LILACS (portal BVS, campo padrão, filtro "Base de dados = LILACS"):
+
+```
+(brasil OR brazil OR brasileiro OR brasileira OR brazilian OR SIVEP OR SINASC OR SINAN OR DATASUS
+ OR "SIH-SUS" OR "SIH/SUS" OR SIHSUS)
+AND (predi* OR prognos* OR "machine learning" OR "aprendizado de máquina" OR "aprendizagem de máquina"
+ OR "aprendizaje automático" OR "deep learning" OR escore OR score OR nomograma OR nomogram
+ OR "modelo de risco" OR "risk model")
+AND (AUC OR AUROC OR "área sob a curva" OR "area under" OR "área bajo la curva" OR "curva ROC"
+ OR ROC OR "estatística C" OR "C-statistic" OR "receiver operating" OR discrimina*)
+```
+
+A exportação é feita pelo Victor no navegador dele (o portal bloqueia acesso automatizado).
+
+**D3 (13/12/2026).** O export da BVS veio com todas as bases (3.994 registros), sem o filtro de
+base aplicado no portal. O filtro "LILACS" foi aplicado no arquivo, pelo campo DB do RIS (1.111
+registros). O arquivo bruto está em `exports/bvs_todas_bases_2026-12-13.ris`.
