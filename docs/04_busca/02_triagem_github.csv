@@ -1,0 +1,332 @@
+repo,categoria,sistema,desfecho,artigo_citado,doi,nota
+Adriana-lima/Imunno.AI,irrelevante,,,,,
+Alexandra-Stabach/Dados_Massivos_TCC,estudo_preditivo,SINASC,modelagem estatistica,,,por descricao/README; sem artigo citado
+AmandaGms/Boletim-epidemiologico-de-Sifilis-em-Gestantes-no-DF,irrelevante,,,,,
+ArrudaNatalia/Neonatal-Mortality,estudo_preditivo,SINASC+SIM,mortalidade neonatal,,,por descricao/README; sem artigo citado
+Audency/Predict-cervical-cancer-,codigo_artigo,SIH/SUS,obito hospitalar cancer de colo uterino,"Machine learning for hospital-level risk stratification of in-hospital mortality in cervical cancer hospitalizations (BMC Cancer, under review)",,nao publicado (em revisao)
+Audency/epi-study-F-xgboost-neonatal-mortality,estudo_preditivo,SIM+SINASC,mortalidade neonatal evitavel,alvo PLOS Medicine (manuscrito planejado),,plano de estudo
+Audency/epi-study-H-transfer-learning-africa,estudo_preditivo,DHS Africa->SINASC,transfer learning,,,plano de estudo
+AudreiPavanello/Datasus---SINASC,estudo_preditivo,SINASC,peso ao nascer,,,por descricao/README; sem artigo citado
+Bieelx/SUS_Predict,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+ByMaxAnjos/climasus4r,acesso_dados,DATASUS,,,,
+CIDA-UFRPE/tb-abandono-transportabilidade,codigo_artigo,SINAN-TB,abandono do tratamento TB (transportabilidade PA x RS),"Transportabilidade de modelos preditivos de abandono do tratamento da tuberculose: PA e RS (UFRPE, 2026)",10.5281/zenodo.25022013,DOI e do repositorio (Zenodo); revista nao citada no README; codigo aberto
+CPTM511/open-birth-chart-study,irrelevante,,,,,mapa astral; nao relevante
+ClebsonSouza/Fatores-de-Obito-por-SRAG-na-Paraiba-com-Modelos-Supervisionados-de-Machine-Learning,irrelevante,,,,,
+CledsonSilvaAraujo/mortalidade-neonatal-rj,estudo_preditivo,SINASC+SIM,mortalidade neonatal,,,por descricao/README; sem artigo citado
+Cristina-Freitas/susprev-sc,estudo_preditivo,SIH,previsao de cirurgias eletivas (serie),,,
+DGMOG-SES/base-oci-sia,irrelevante,,,,,
+Danielvimot/Analise-SRG-Cardiopatia,estudo_preditivo,SIVEP-Gripe,risco SRAG,,,por descricao/README; sem artigo citado
+DannCriss/Data-Processing-EBAC,irrelevante,,,,,
+Data-Vitor/clariti-data-ai,estudo_preditivo,,leitos,,,
+Davi-Ferrari/trabalho-sme0823,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+DaviAlbini/dengue-forecast-brazil,estudo_preditivo,SINAN dengue,previsao de surtos,paper de MBA USP/Esalq 2025,,nao revisado por pares
+DavidBoyXD/Analise-preditiva-de-Influenza-A-no-municipio-de-Sao-Paulo-utilizando-IA-com-dados-do-SIVEP-Gripe,estudo_preditivo,SIVEP-Gripe,influenza A,,,por descricao/README; sem artigo citado
+Deeplearn-PeD/Epibench,benchmark,DATASUS e outras,tarefas de agentes de IA em epidemiologia,,,benchmark de AGENTES de IA (nao de modelos preditivos); tem leaderboard; nao e benchmark de predicao
+Deeplearn-PeD/epidbot-docs,irrelevante,,,,,
+EIC-BCC/25_2-QualiAr,estudo_preditivo,SIH,internacoes respiratorias (municipal),TCC,,
+ErikZ719/MCA-LLaVA,irrelevante,,,,,
+Escola-de-Matematica-Aplicada/dl-trajetoria,irrelevante,,,,,
+FANTASMACODER/awesome-datasets-brasil,acesso_dados,DATASUS,,,,
+FENG1567/acute-pancreatitis-cross-system-transportability,codigo_artigo,SIH/SUS (+ NRD EUA),obito em pancreatite aguda (transportabilidade EUA-Brasil),Cross-system transportability of acute pancreatitis mortality-risk models (manuscrito),,pacote de reproducibilidade; so dados agregados; status nao citado
+FENG1567/us-brazil-biliary-procedure-completion-gaps,estudo_preditivo,SIH/SUS (+ NRD),conclusao de procedimento biliar,Multilevel Gaps in Recorded Biliary Procedure Completion: US-Brazil (manuscrito),,"analise de associacao, nao predicao; manuscrito"
+FPPalmero/infant_mortality_2010,estudo_preditivo,Censo,mortalidade infantil municipal,,,por descricao/README; sem artigo citado
+FabianaAlbuquerque97/predicao_mortalidade_sim_alagoas,estudo_preditivo,SIM,mortalidade,,,por descricao/README; sem artigo citado
+Flipe-TI/premature-birth-predict,estudo_preditivo,SINASC,prematuridade,,,por descricao/README; sem artigo citado
+GOPAD-Datasus/ICISMED-Apriori,codigo_artigo,SINASC,perfis de risco pre-natal (regras de associacao),A Hybrid Approach Based on Clustering and Association Rules to Analyze Sociodemographic Profiles Related to Newborn Health and Well-being,,nao e predicao individual (mineracao de regras); veiculo nao identificado
+GOPAD-Datasus/KDMiLe-Prediction,codigo_artigo,SINASC+SIM (entity matching),mortalidade infantil,"Morsoleto R. et al., Prediction of Infant Mortality in Brazil using ML and Entity Matching on SUS data, KDMiLe/SBBD 2025 (aceito e apresentado)",,conferencia revisada por pares; dados nao incluidos (via etlSUS)
+Gabihenri/SUS-CLIMA-LESTE-SP,irrelevante,,,,,
+GabrielArcanjoFerreira/dengue-clima-alerta,irrelevante,,,,,
+GabrielScursone/ml-respiratory-disease-prediction-catboost-elasticnet,estudo_preditivo,SIH/SUS,internacoes respiratorias diarias,,,por descricao/README; sem artigo citado
+Gardner-BinfLab/RNA_Interactions_Benchmark,irrelevante,,,,,
+Garrafao/LSCDetection,irrelevante,,,,,
+Glaucofoto/observatorio-hepatite-b,irrelevante,,,,,
+GracianoMaroto/healthrisk-algoritmo,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+GuilhermeMBS/datasus-cesarean-risk,estudo_preditivo,SINASC,cesariana,,,por descricao/README; sem artigo citado
+Halen-Zhang/VigiAR---DataSquad,estudo_preditivo,SIH,crises respiratorias,,,
+HanrsMullerDSA/analise-peso-recem-nascidos-brasil,estudo_preditivo,SINASC,peso ao nascer,,,por descricao/README; sem artigo citado
+HazeDT/PHMGNNBenchmark,irrelevante,,,,,
+ImpulsoGov/farolcovid,irrelevante,,,,,
+InternLM/Intern-S1,irrelevante,,,,,
+JackelineTesch/reuso-cobertura-vacinal,estudo_preditivo,SI-PNI,queda de cobertura vacinal (municipal),,,por descricao/README; sem artigo citado
+Jason2Brownlee/awesome-llm-books,irrelevante,,,,,
+JoaoEPGarcia/econometria-gestao-hospitalar,irrelevante,,,,,
+JoaoVictordePaulaSilva/Analise_de_Dados_com_Arvores,irrelevante,,,,,
+Joaogsl/Logistic-Regression-in-Python,estudo_preditivo,SIVEP-Gripe,obito SRAG,,,por descricao/README; sem artigo citado
+JonatasFontele/aprendizagem-de-maquina-e-mineracao-de-dados,irrelevante,,,,,
+JosueVele77/data-preprocessing,irrelevante,,,,,
+JoyceQuintino/infant_death,estudo_preditivo,SIM+SINASC,obito infantil,,,por descricao/README; sem artigo citado
+Julian-sun/Modelling-Task-Force-Arboviruses,estudo_preditivo,SINAN,arboviroses,bioRxiv 708743,10.1101/708743,serie temporal multivariada
+JuniorSchnayder/sigtap-parser,acesso_dados,DATASUS,,,,
+KKoutou/Covid_simulation_GNAMBOOST,estudo_preditivo,SIVEP-Gripe (COVID),risco de mortalidade,,,sem artigo citado
+KKoutou/GNAM-Boost,estudo_preditivo,SIVEP-Gripe (COVID),risco de mortalidade,,,sem artigo citado
+LINEMANRJ/health-cost-benchmark,irrelevante,,,,,
+LekhankGrow/SustainX.Q_SIH2026,irrelevante,,,,,
+LuizCastr0/med_predictions,irrelevante,,,,,
+LyviaVilela/engenharia-analise-dados-tsql,irrelevante,,,,,
+MVMLima/artigo_RESS_malaria,codigo_artigo,SIVEP-Malaria/SINAN,incidencia de malaria no Amapa (10 modelos de previsao),"Lima MVM, Laporta GZ. Epidemiol Serv Saude 2021;30(1):e2020080",10.1590/S1679-49742021000100007,"publicado; estudo ecologico/serie temporal, nao individual"
+Machine-Learning-Name-in-progress/Regression-Pipeline,irrelevante,,,,,
+MarcellaAndradeR/MarcellaAndradeR,irrelevante,,,,,
+MarcosRMG/Bootcamp-Alura-Data-Science,estudo_preditivo,COVID,UTI,,,por descricao/README; sem artigo citado
+MarcusMikael/sistema-sinasc,estudo_preditivo,SINASC,baixo peso,,,por descricao/README; sem artigo citado
+MartinCai1999/Unifying-epidemic-model-classes-through-a-Kermack-McKendrick-framework,irrelevante,,,,,
+Matheus-F-Scatolin/radar-dengue,irrelevante,,,,,
+Matheuspompeo/Conjuntos-de-dados-do-Sistema-de-Informa-es-de-Nascidos-Vivos-SINASC-,irrelevante,,,,,
+MayaraVieiraa/Tarot_da_Morte,irrelevante,,,,,
+Moscarde/raio-x-engenharia,irrelevante,,,,,
+Muelcassiano/geo_saude_sorocaba-sp,irrelevante,,,,,
+MuhammedSinanHQ/House_Price_Prediction,irrelevante,,,,,
+MuhammedSinanHQ/diabetic-retinopathy-severity-xai,irrelevante,,,,,
+Neeveszr/sinasc-risco-peso,estudo_preditivo,SINASC,baixo peso,,,por descricao/README; sem artigo citado
+ODiogorocha/Projeto-de-software,irrelevante,,,,,
+OFA-Sys/OFASys,irrelevante,,,,,
+PERSONNAi/OMNUS-PLATFORM,irrelevante,,,,,
+PacktPublishing/Hands-on-Machine-Learning-for-Cyber-Security,irrelevante,,,,,
+PatriciaKZ/OncoDatasusR,acesso_dados,DATASUS,,,,
+Pedro-AF-Lima/Pedro-AF-Lima,irrelevante,,,,,
+Pedro-AF-Lima/tcc-classificacao-srag,estudo_preditivo,SIVEP-Gripe,agente etiologico SRAG,,,por descricao/README; sem artigo citado
+Pedrocavalcantip/srag-uti-pediatrica-pe,estudo_preditivo,SIVEP-Gripe,UTI pediatrica,,,por descricao/README; sem artigo citado
+PsychoPunkSage/Chronark,irrelevante,,,,,
+QwenLM/Qwen,irrelevante,,,,,
+QwenLM/Qwen-VL,irrelevante,,,,,
+QwenLM/Qwen3,irrelevante,,,,,
+QwenLM/Qwen3-VL,irrelevante,,,,,
+RafaelRosa81/aforix,irrelevante,,,,,
+RafaelaMlucca/violence-signatures-sinan,estudo_preditivo,SINAN violencia,assinaturas de violencia de genero,,,trabalho de disciplina de doutorado (ICMC/USP)
+Rafaelfms/TCC_SRAG_Modelos,estudo_preditivo,SIVEP-Gripe,SRAG,,,por descricao/README; sem artigo citado
+ReMeiradL/panorama-mercado-estetico,irrelevante,,,,,
+Regional-Entorno-Sul/auto_regi,irrelevante,,,,,
+ReinaldoManoelFreitas/laura-health-ai,plataforma,,risco,,,projeto open source de IA; README com exemplos sinteticos
+Renan-Cazelotto/Rede-Neural-para-previsao-de-internacoes-medicas-baseada-na-presenca-de-poluentes,irrelevante,,,,,
+Rhazer01/Faculdade,irrelevante,,,,,
+Rigor-do/2024-2-temporal-series-sp-ufes,irrelevante,,,,,
+Robsondn/Cientista-de-dados.-Bases-de-nascidos-vivos-do-DataSUS,irrelevante,,,,,
+Rosialdo/Dashboard-SINAN,irrelevante,,,,,
+Rubson-Rocha/Pysus,acesso_dados,DATASUS,,,,
+RyanPereira18/projeto-vacina-machado-analytics,irrelevante,,,,,
+SilentDM/CareVision_TCC,irrelevante,,,,,
+SkalskiP/awesome-foundation-and-multimodal-models,irrelevante,,,,,
+SuperBruceJia/Awesome-Large-Vision-Language-Model,irrelevante,,,,,
+VestiDev/Deploying-NLP-Models-in-Production-using-MLOps,irrelevante,,,,,
+Viktoorrocha/Viktoorrocha,irrelevante,,,,,
+Viktoorrocha/sinan-vigilancia-am,irrelevante,,,,,
+Viktoorrocha/sis-sus-oncologia-am,irrelevante,,,,,
+Viniengenieer/sus-rj-sql,irrelevante,,,,,
+Yas-bonfim/Covid-19_model_analysis,irrelevante,,,,,
+abreunicole/statsdatasus,acesso_dados,DATASUS,,,,
+alexandre77/streamlit-modelo-sinasc,estudo_preditivo,SINASC+SIM,mortalidade materna,,,por descricao/README; sem artigo citado
+alexsantos556-web/tabwin-dados-sihsus,irrelevante,,,,,
+alinebm2022/Predicting-Infant-Mortality,estudo_preditivo,SINASC+SIM,mortalidade infantil,,,por descricao/README; sem artigo citado
+alinebm2022/infant-mortality-prediction,estudo_preditivo,SINASC+SIM,mortalidade infantil,,,por descricao/README; sem artigo citado
+alsfangelo/tcc-permanencia-hospitalar-datasus,estudo_preditivo,SIH/SUS,permanencia prolongada,,,por descricao/README; sem artigo citado
+amandalaraujo/analise-dados-sihsus-diabetes,estudo_preditivo,SIH/SUS,diabetes,,,por descricao/README; sem artigo citado
+anderson-ntlabs/cidadao.ai-backend,irrelevante,,,,,
+andrezacfalcao/riscomaterno-br,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+andrezaolive/DSS_Modelo_Saude_Neonatal,estudo_preditivo,SINASC,Apgar,,,por descricao/README; sem artigo citado
+ansgomez/mirocard-hardware,irrelevante,,,,,
+arboiliproject/Arboili_datapaper,irrelevante,,,,,
+arcarvalhojr/sih-sus_analysis_project,estudo_preditivo,SIH/SUS,obito hospitalar,,,por descricao/README; sem artigo citado
+artest08/LateTemporalModeling3DCNN,irrelevante,,,,,
+arthurgv/predizer-obito-infantil,estudo_preditivo,SIM+SINASC,obito infantil,,,por descricao/README; sem artigo citado
+autoaihub/guaraci,acesso_dados,varios,,,,plataforma de dados publicos
+ayslans/sus-chronic-acsc-risk-stratification,estudo_preditivo,SIH/SUS,risco municipal de condicoes sensiveis a APS,"artigo proprio em PDF (paper/), nao publicado",,nivel municipal
+berlotto/glaucoma-in-southern-brazil,irrelevante,,,,,
+biosimulations/biosimulations,irrelevante,,,,,
+bivizz-e-jentech/dados-publicos-educacao-acre,irrelevante,,,,,
+bruno-paim-git/Model_Robot_dance,irrelevante,,,,,
+caio-olubini/arbovirus-surveillance-data,irrelevante,,,,,
+caiorj2004/aih_sus,irrelevante,,,,,
+carolinetianeze/TCC-MBA,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+christianvanbellen/mlops-demo-health-pressure-risk,estudo_preditivo,SIH (municipal),pressao assistencial,,,por descricao/README; sem artigo citado
+cidacslab/CIDACS-Zika_Classification,estudo_preditivo,registros CIDACS (Zika),classificacao de SCZ,"idem (submitted, Sci Rep)",,nao publicado; nao DATASUS aberto
+civisbr/sorocaba-em-dados,irrelevante,,,,,
+clauciorank/DatasusSIM,irrelevante,,,,,
+clauciorank/SIM-DataSUS-TabNot,irrelevante,,,,,
+codimis/JSB-02-Rock-Scissors-Paper,irrelevante,,,,,
+colaudiolab/DeepLearning4UTI,irrelevante,,,,,
+cristiano-almeida/Evolutionary_MOO_ICU_Bed_Allocation,estudo_preditivo,SIH/SUS,alocacao de leitos UTI (otimizacao),submetido ao CEC 2026,,"otimizacao, nao predicao"
+daniel-filius/awesome-mcp-brasil,irrelevante,,,,,
+daniellybx/projeto_predicao_icsab,estudo_preditivo,SIH/SUS,taxa CSAB,,,por descricao/README; sem artigo citado
+daniellybx/projeto_predicao_pneumonia,estudo_preditivo,SIH/SUS,obito pneumonia,,,por descricao/README; sem artigo citado
+daniellybx/r-machine-learning-proepi,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+danzeroum/juridico-platform,irrelevante,,,,,
+datazoompuc/datazoom.social,irrelevante,,,,,
+davidyakobovitch/data_science_resources,irrelevante,,,,,
+dayanacavalcante/Covid-19-RJ-Brazil-ARIMA,irrelevante,,,,,
+deivyrossi/microcephaly_prediction_analysis,estudo_preditivo,SINAN/SINASC (microcefalia),"microcefalia, generalizacao temporal",,10.5281/zenodo.17880753,DOI Zenodo do repositorio; sem artigo citado
+demegire/ukeba,irrelevante,,,,,
+dgaliatsatos2010/RCAST-C,codigo_artigo,SIVEP-Gripe (?),transferencia de risco hospitalar + predicao exploratoria,Subpopulation-Specific Outcome Risk Across Hospitals: A 60-Centre RCAST-C Audit and Exploratory Patient-Level Prediction Study,10.5281/zenodo.24648192,DOI do release Zenodo; status de publicacao nao citado
+dhiegoemmanuel2006/sih-text-to-sql-benchmark,irrelevante,SIH/SUS,text-to-SQL,,,"benchmark de Text-to-SQL, nao predicao"
+diegomattos1408/Power-BI-Images,irrelevante,,,,,
+doradocodes/processing-collab-editor,irrelevante,,,,,
+dudumelo98/bi-saude-hospitalar,estudo_preditivo,SIH,"demanda de leitos, readmissao 30 dias",,,
+edneismendes/neonatal-mortality-prediction,estudo_preditivo,SINASC+SIM,mortalidade neonatal,,,por descricao/README; sem artigo citado
+eduardogade/Wildlife,irrelevante,,,,,
+eduartthy/SIVEP_PROCESSING,acesso_dados,DATASUS,,,,
+eliezerqueiroz/cidacs_bigdata_pipeline,acesso_dados,DATASUS,,,,
+emidiosouza/tech-challenge-fase-2,irrelevante,,,,,
+estheroliveirasm/DataAnalytics-Ararangua,irrelevante,,,,,
+fabianofilho/datasus-ai-prediction,plataforma,SIH;SIM;SINASC;SINAN,varios desfechos,,,linhagem arquivada de lab-ai-prediction
+fabianofilho/datasus-outbreak-prediction,estudo_preditivo,SINAN dengue/chik/zika;SIM,previsao de surtos municipal,,,serie temporal ecologica; app
+fabianofilho/lab-ai-prediction,plataforma,SIH;SIM;SINASC;SINAN,"22 desfechos (baixo peso, prematuridade, UTI, readmissao, obito hospitalar, abandono TB etc.)",,,"app Streamlit com pipeline unico; BenchLab com 8 amostras GO-2023 (n=6000) para comparar algoritmos; StratifiedKFold(5), sem particoes fixas publicadas nem resultados de linha de base; benchmarks externos sao UCI/PhysioNet"
+fabiorochav/monografia_economia,irrelevante,,,,,
+fcakyon/small-object-detection-benchmark,irrelevante,,,,,
+felipebp/monitoramento_neonatal,estudo_preditivo,SINASC+SIM,mortalidade neonatal,,,por descricao/README; sem artigo citado
+felipesebben/dv-tug-presentation,irrelevante,,,,,
+fernandasouzx/PREDICAO_COVID_IA,estudo_preditivo,COVID,risco de morte,,,por descricao/README; sem artigo citado
+frankendyr/process_mind_guaraciaba_norte_streamlit,irrelevante,,,,,
+friszao-dev/datasus-beds-pipeline,irrelevante,,,,,
+fulvionedel/csapAIH,acesso_dados,DATASUS,,,,
+g4bfernandoo/cardiac-mortality-prediction,estudo_preditivo,,mortalidade cardiaca,,,por descricao/README; sem artigo citado
+gabrielborralhogomes/Predicao-de-Morte-Neonatal-no-Maranhao-utilizando-Aprendizado-de-Maquina,estudo_preditivo,SINASC+SIM,morte neonatal,,,por descricao/README; sem artigo citado
+gabrielborralhogomes/predicao-morte-neonatal,estudo_preditivo,SINASC+SIM,morte neonatal,,,por descricao/README; sem artigo citado
+gabrielcaser/srag_covid,acesso_dados,SIVEP-Gripe,,,,repositorio de dados padronizados
+gabriellopes/cidacs-curadoria,acesso_dados,DATASUS,,,,
+gabrielsrochadev/indicadores-ve,irrelevante,,,,,
+gabrielxfs/maternal-near-miss,estudo_preditivo,SIH/SUS;SINASC;SIM,near miss materno / vigilancia,,,"projeto Gates/Fiocruz, TCC UFRJ; painel"
+gabscorreia/Revisao_internacoes_hospitalares_pneumonia_Machine_Learning,estudo_preditivo,SIH,internacoes por pneumonia,,,por descricao/README; sem artigo citado
+gcms/tabsus,acesso_dados,DATASUS,,,,
+geosessorocaba-cmyk/rua_ubs,irrelevante,,,,,
+gianrocon/Sinanhiv,irrelevante,,,,,
+gianrocon/sinanhiv-do,irrelevante,,,,,
+guigrandim/respiratory-diseases,estudo_preditivo,SIVEP-Gripe,classificacao SRAG,,,por descricao/README; sem artigo citado
+gustavo-koerich/datasus-explorer,irrelevante,,,,,
+gustavocunhaa/preditor-sus-alto-custo,estudo_preditivo,SIH,alto custo,,,por descricao/README; sem artigo citado
+gustavomodelli/datasus,irrelevante,,,,,
+heitorfilizzola/PROJETO-IA,estudo_preditivo,,prioridade Manchester,,,por descricao/README; sem artigo citado
+hertzrafael/datasus-spark,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+higorsmonteiro/pyopensus,acesso_dados,DATASUS,,,,
+huggingface/transformers.js,irrelevante,,,,,
+iabdulsattarktk/Electricity-Bill-Predictor,irrelevante,,,,,
+iasminimp/analise_datasus,irrelevante,,,,,
+icaro-chagas/datasus-api,acesso_dados,DATASUS,,,,
+inovasus/desafioGSK,estudo_preditivo,SIH,custo hospitalar asma,,,por descricao/README; sem artigo citado
+irfan0807/Data_Sciences_Projects,irrelevante,,,,,
+iziefigueiredo/datasus-sih,acesso_dados,DATASUS,,,,
+jairojuunior/cnes_datasus_processor,acesso_dados,DATASUS,,,,
+jereshansinan/CAPACITI-HUB-PROD,irrelevante,,,,,
+jessegeotec/Analise-Espacial-do-CAPS-RJ,irrelevante,,,,,
+joaogalimberti/traffic-deaths-analysis,irrelevante,,,,,
+joaopinheros/Predi-o-de-risco-gestacional-utilizando-Redes-neurais-com-Multi-Layer-Perceptron,estudo_preditivo,SINASC,risco gestacional,,,por descricao/README; sem artigo citado
+jrafael23/Dados_Dengue_2024,irrelevante,,,,,
+juliamssilva/neopredict,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+juliobatista04/TSPE-simulador-mortalidade,estudo_preditivo,SIH/SUS PE,mortalidade hospitalar,,,por descricao/README; sem artigo citado
+juliobatista04/TSPE-v2,estudo_preditivo,SIH/SUS PE,mortalidade hospitalar,,,por descricao/README; sem artigo citado
+kaplansinan/CNN_Fish-Detection-Classification,irrelevante,,,,,
+karlhorstheinrichs-web/saude_campo_largo,irrelevante,,,,,
+kauebr/Projeto-Turing,estudo_preditivo,SINAN/PySUS,risco de suicidio,,,por descricao/README; sem artigo citado
+khuangaf/Awesome-Chart-Understanding,irrelevante,,,,,
+kiovaz/sinan-statistical-modeling,irrelevante,,,,,
+koksal/sbl,irrelevante,,,,,
+kyegomez/Qwen-VL,irrelevante,,,,,
+labdaps/neonatal_mortality_transportability,codigo_artigo,SINASC-SIM,mortalidade neonatal (transportabilidade geografica),Geographic Transportability of ML Models for Neonatal Mortality Prediction Across Brazilian Municipalities,,proprio (org labdaps); status de publicacao nao citado no README; dados com linkage nao distribuidos
+leticiatavaresds/DW-COVID,irrelevante,,,,,
+lionzionion/sinasc-data-processing,irrelevante,,,,,
+llucarocha-pixel/adenotonsillectomy-sus-2014-2025,irrelevante,,,,,
+longxiang-ai/awesome-video-diffusions,irrelevante,,,,,
+luanalorhanni/estudo-dengue-1,estudo_preditivo,SINAN dengue,classificacao (IC CNPq),,,por descricao/README; sem artigo citado
+lucaslc01/etl-airflow-nifi-benchmark,irrelevante,,,,,
+luispinillam/actividad-machine-learning,irrelevante,,,,,
+luizv55/SINASC-BirthWeight,estudo_preditivo,SINASC MG,baixo peso,,,por descricao/README; sem artigo citado
+maiannevbelo/cancer-mama-datasus-pyspark,irrelevante,,,,,
+marcelaqs/sih-sus-analises,irrelevante,,,,,
+marcos-dev79/sitedaroca,irrelevante,,,,,
+marcosFigueredo/srag_influenza,codigo_artigo,SIVEP-Gripe,obito hospitalar em SRAG por influenza 2009-2022,"Early Prediction of Mortality in Influenza-Related SARI Using ML: A Harmonised Analysis of Brazilian Surveillance Data, 2009-2022 (manuscrito)",10.5281/zenodo.20475279,DOI e do repositorio; status de publicacao nao citado
+martinsbiancacristiane/Trabalhomodulo6EBAC,irrelevante,,,,,
+martinsbiancacristiane/modulo5EBAC.Aula01a03,irrelevante,,,,,
+matheusmmmp/sp-respiratory-admissions-forecast,irrelevante,,,,,
+maucastilho/respiraalertsc,irrelevante,,,,,
+maucastilho/respirasc,irrelevante,,,,,
+mauryneto/hospital-cost-forecast,estudo_preditivo,SIH/SUS,custo da internacao,,,por descricao/README; sem artigo citado
+mhfc-lgtm/Escorpionismo-Brasil,codigo_artigo,SINAN,escorpionismo (analise temporal/espacial),"Escorpionismo no Brasil, 2016-2025: analise temporal, espacial, sociodemografica e clinica",10.5281/zenodo.21684462,nao e predicao; estudo ecologico
+minghu0830/NurViD-benchmark,irrelevante,,,,,
+modelo-previsao-dengue/MODELO-PREVISAO,irrelevante,,,,,
+morsoletodev/TCC,estudo_preditivo,SIH/SIM,estratificacao de risco de mortalidade,,,por descricao/README; sem artigo citado
+nesar/RockTheBoar,irrelevante,,,,,
+nestofbirbs/openprocessing-downloader,irrelevante,,,,,
+ninocapipoca/Dengue-Prediction,irrelevante,,,,,
+nucliweb/People-You-Should-Follow-on-Open-Processing,irrelevante,,,,,
+obrady/Brazil_microcepahly_analysis_public,codigo_artigo,SINAN/SINASC,Zika e microcefalia (analise),paper citado no README (nao identificado),,"analise ecologica, nao predicao"
+odanielaugusto/sivep-gripe-fhe,estudo_preditivo,SIVEP-Gripe,escore de obito com criptografia homomorfica,artigo proprio em PDF,,foco em inferencia cifrada
+p4ul01/cirurgias-bariatricas-sus-2016-2025,codigo_artigo,SIH/SUS,cirurgias bariatricas (serie temporal),Cirurgias bariatricas no SUS: estudo ecologico de serie temporal,,nao e predicao
+palomarossi/pipeline-dados-sinasc-databricks,irrelevante,,,,,
+pandeyakash23/spider_silk_codes,irrelevante,,,,,
+patriciacampeiro/dengue-forecast,irrelevante,,,,,
+paulianne-fontoura/nicu-access-brazil,irrelevante,,,,,
+paulo-lins/EDA_datasus,irrelevante,,,,,
+pdrocampos/tcc-project,irrelevante,,,,,
+pedro-arruda09/tb-abandono-transportabilidade,codigo_artigo,SINAN-TB,abandono do tratamento TB,mesmo artigo de CIDA-UFRPE/tb-abandono-transportabilidade,,copia/fork do repositorio da UFRPE; revista nao citada
+pedrochrispim/SIM,irrelevante,,,,,
+pedrochrispim/mba_ds,irrelevante,,,,,
+pedrocmunhoz/ProjetoMedalh-o_SRAG_Bagesystems,irrelevante,,,,,
+pedrocorrea12/painel-feminicidio,irrelevante,,,,,
+pedrocosta99/Neonatal-mortality-and-maternal-characteristics,irrelevante,,,,,
+pedrohm1986b/Tech_Challenge_RM373453_fase3_machine_learning_alfabetizacao,irrelevante,,,,,
+pedromarrochio/bart-treatment-covariables,estudo_preditivo,SINAN dengue,dengue,,,por descricao/README; sem artigo citado
+pedroohaubert/hospital-mortality-prediction,estudo_preditivo,SIH/SUS,mortalidade hospitalar,,,por descricao/README; sem artigo citado
+pereiraferreirarafael/health_monitoring,irrelevante,,,,,
+pontesjpp/Quantic-Machine-Learning-Project,estudo_preditivo,SINASC,baixo peso (VQC),,,por descricao/README; sem artigo citado
+rachelingrid/DataCOV,irrelevante,,,,,
+rafael-veiga/Classification-algorithm-of-Congenital-Zika-Syndrome-characterizations-diagnosis-and-validation,estudo_preditivo,registros CIDACS (Zika),classificacao de SCZ,"Classification algorithm for Congenital Zika Syndrome (submitted, Sci Rep)",,nao publicado; nao DATASUS aberto
+raffinJ/estudo_custo_da_doen-a_gesta-es_alto_risco_sih_sus,irrelevante,,,,,
+ramosrabelo-ia/mindlink-painel-demencia-brasil,irrelevante,,,,,
+rdsilva/SIGTAP,acesso_dados,DATASUS,,,,
+renatagr/projeto_final_datasus,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+rfsaldanha/microdatasus,acesso_dados,DATASUS,,,,
+rhccarmo21/br-public-health-monitoring,irrelevante,,,,,
+ricmed/importSIGTAPTables,acesso_dados,DATASUS,,,,
+riquelmyhsilva/low-birth-weight-prediction-jundiai,estudo_preditivo,SINASC,baixo peso,,,por descricao/README; sem artigo citado
+saude-br/datasus-machine-learning,estudo_preditivo,,,,,
+seinan9/LSCDiscovery,irrelevante,,,,,
+sergioanstacio/sigtap-procedimentos,acesso_dados,DATASUS,,,,
+silaskoemen/NowcastPNN,estudo_preditivo,SINAN dengue,nowcasting de dengue,Attention-Based Probabilistic Neural Networks for Nowcasting of Dengue Fever in Brazil (tese),,tese; nao individual
+sinan-n/STM32_TKM,irrelevante,,,,,
+sinancoruk/CoEx-SEA-Benchmark,irrelevante,,,,,
+sinanozaydin/MATE,irrelevante,,,,,
+sinanuozdemir/oreilly-agi,irrelevante,,,,,
+sinanuozdemir/oreilly-evaluating-llms,irrelevante,,,,,
+sinanuozdemir/oreilly-hands-on-gpt-llm,irrelevante,,,,,
+sinanuozdemir/oreilly-llm-rl-alignment,irrelevante,,,,,
+sinanuozdemir/oreilly-multimodal-ai,irrelevante,,,,,
+sinanuozdemir/oreilly-pytorch-dl,irrelevante,,,,,
+sinanuozdemir/quick-start-guide-to-llms,irrelevante,,,,,
+sophie-a-lee/spatial_smooth_framework,codigo_artigo,SINAN dengue (?),mapeamento espacial de doenca,"Lee SA et al. 2022, J R Soc Interface",10.1098/rsif.2022.0440,"modelagem bayesiana espacial, nao predicao individual"
+sustentarea/gini-index,acesso_dados,DATASUS,,,,
+sustentarea/population-estimates,acesso_dados,DATASUS,,,,
+swang3081/EPIC,irrelevante,,,,,
+tanusszabo/SUSPython,acesso_dados,DATASUS,,,,
+teksir-team/teksir,irrelevante,,,,,
+thdruid/Predicao-de-UTI-em-casos-de-SRAG-PE,estudo_preditivo,SIVEP-Gripe,UTI pediatrica,,,por descricao/README; sem artigo citado
+thiagocunha1617/projeto-ia-malformacao-congenita,estudo_preditivo,SINASC,malformacao congenita,,,por descricao/README; sem artigo citado
+thomas-yanxin/KarmaVLM,irrelevante,,,,,
+tuanp83/hcms-winners-curse-replication,codigo_artigo,SIH/SUS,benchmarks de mortalidade hospitalar (order-m),noise-corrected order-m mortality benchmarks for hospital comparison (manuscript under review),,nao e predicao individual; sob revisao
+vanderschaarlab/synthcity-benchmarking,irrelevante,,,,,
+victorflll/csbc-outbreak-risks,estudo_preditivo,,risco de surtos,,,por nome; README nao aberto
+victorhjk/SRAG-MLP_DeepLearning,estudo_preditivo,SIVEP-Gripe,SRAG,,,por descricao/README; sem artigo citado
+victormmarcos/zela-ml,estudo_preditivo,SIVEP-Gripe,obito SRAG,,,por descricao/README; sem artigo citado
+victorovanimarchetti/BR-HealthBench,benchmark,SIVEP-Gripe;SINASC;SIH/SUS;SINAN,"7 tarefas (obito COVID, obito pediatrico, obito influenza, baixo peso, obito idoso CV, abandono TB, obito LV)",,,"proprio; coortes em codigo, particoes fixas CV e temporal, linhas de base vs AUROC publicado"
+vinirocha05/fiap-gs2-datatrust-2026,irrelevante,,,,,
+vitorpzamb/congenital-anomalies-research,irrelevante,,,,,
+vladimirsejas/MISM2,irrelevante,,,,,
+vst/mgarchBEKK,irrelevante,,,,,
+wbendinelli/interpretable-ml-lectures,irrelevante,,,,,
+willjrcristo/assistente-medico-da-mulher,estudo_preditivo,,,,,por descricao/README; sem artigo citado
+wrath-codes/arrow-sus,acesso_dados,DATASUS,,,,
+xingchenwan/grabnel,irrelevante,,,,,
+yihongz/triagem-baixo-risco-sus,estudo_preditivo,SIH/SUS,triagem de baixo risco de obito hospitalar sob deriva temporal,,,"tem pre-registro/hipoteses e resultados em reports/, sem artigo citado; verificar se ha manuscrito"
+yishengting/us-brazil-birth-registry-code,estudo_preditivo,SINASC (+EUA),desfechos adversos de nascimento,manuscrito para revista (nao identificado),,"codigo para revisao por periodico; analise de risco, nao predicao"
+zemariu/process_sinan_tb,acesso_dados,DATASUS,,,,
+Audency/epi-study-J-federated-learning-brazil,estudo_preditivo,,aprendizado federado 5 macrorregioes,,,por nome; README nao aberto
+Flavio-AzL/Machine_Learn_baseSinasc,estudo_preditivo,,SINASC,,,extra achado por nome na lista completa; README nao aberto
+Nick2406/projeto-ml-sinasc,estudo_preditivo,,SINASC,,,extra achado por nome na lista completa; README nao aberto
+GabrielBahia/tcc-sih,estudo_preditivo,,SIH tempo de internacao,,,extra achado por nome na lista completa; README nao aberto
+isalenert/Previsao-Mortalidade-SUS,estudo_preditivo,,,,,extra achado por nome na lista completa; README nao aberto
+PietroGolfeto/DataSUS-Chikungunya-ML,estudo_preditivo,,SINAN chikungunya,,,extra achado por nome na lista completa; README nao aberto
+vbrenox/PrevDengue-ML,estudo_preditivo,,dengue,,,extra achado por nome na lista completa; README nao aberto
+jonatas06ap/mae-estar-aula-ml,estudo_preditivo,,SINASC complicacoes obstetricas,,,extra achado por nome na lista completa; README nao aberto
+juanpmaciel/previsao-internacoes-respiratorias-sp,estudo_preditivo,,SIH respiratorias,,,extra achado por nome na lista completa; README nao aberto
+EricGuerrize/cancer-mortality-forecast-br,estudo_preditivo,,SIM/IBGE previsao mortalidade cancer,,,extra achado por nome na lista completa; README nao aberto
+ClebsonSouza/calculo_probabilidade_obito_srag,estudo_preditivo,,SIVEP-Gripe obito,,,extra achado por nome na lista completa; README nao aberto
+eduardompeixoto/machine_esus,estudo_preditivo,,e-SUS,,,extra achado por nome na lista completa; README nao aberto
+robsondf/cmp263-ml-saude,estudo_preditivo,,,,,extra achado por nome na lista completa; README nao aberto
+GOPAD-Datasus/etlSUS,acesso_dados,varios,,,10.5281/zenodo.16916158,ETL
+AudreiPavanello/Datasus_downloader,acesso_dados,DATASUS,,,,

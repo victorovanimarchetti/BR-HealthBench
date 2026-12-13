@@ -1,0 +1,36 @@
+fonte,id,consultas
+huggingface,Zenodo-ML/SIVEP-Malaria-Brazil-Notification-Data-2004-2024-20706957,SIVEP
+huggingface,Zenodo-ML/SIVEP-DDA-Brazil-Notification-Data-2008-2024,SIVEP
+huggingface,Zenodo-ML/SIVEP-Malaria-Brazil-Notification-Data-2004-2024-20628479,SIVEP
+huggingface,jgchaicoski/datasus_sinasc,SINASC | DATASUS
+huggingface,SidneyBissoli/sinasc,SINASC
+huggingface,ViMirand/Sinasc-Brasil-2024a2024,SINASC
+huggingface,sinanisler/StableDiffusion,SINAN
+huggingface,sinandraide/hotpot_qa_spread,SINAN
+huggingface,sinandraide/zero_shot_test,SINAN
+huggingface,sinan67/ReelSektor,SINAN
+huggingface,Sinan11/ibm,SINAN
+huggingface,Sinan11/Ziraat,SINAN
+huggingface,Sinan11/deneme2,SINAN
+huggingface,sinan7/Chat_Support,SINAN
+huggingface,Sinan11/info,SINAN
+huggingface,sinanelms/hukukisorular,SINAN
+huggingface,sinankarip/nutuk-chat-dataset,SINAN
+huggingface,sinanelms/adliSicil,SINAN
+huggingface,sinancetin/yenienerji,SINAN
+huggingface,sinan7/llm-finetune_pm,SINAN
+huggingface,sinankmuriyanal/dse_faiss_dataset_v2,SINAN
+huggingface,Gboo2023/sinancode-static,SINAN
+huggingface,sinankarip/SyntheticOODSet,SINAN
+huggingface,Sinanhoxha/LibriDataset,SINAN
+huggingface,sinan-fireworks/decision-index-results,SINAN
+huggingface,SinanDede/CattleSSFR,SINAN
+huggingface,sinanelms/hukukisorularV2,SINAN
+huggingface,lishuhuan/Sinan-Bench-Online,SINAN
+huggingface,sinan-fireworks/skill-to-weights,SINAN
+huggingface,sinanelms/turkish-legal-non-osym-bench-649,SINAN
+huggingface,sinanelms/turkish-legal-tum-hukuk-bench,SINAN
+huggingface,sinanelms/turkish-legal-eval-master-1000,SINAN
+huggingface,jpvmm/dataSUS_deaths,DATASUS
+huggingface,jgchaicoski/datasus_sim,DATASUS
+huggingface,Fernandosr85/adaption-brazil-health-guidance-pt,Brazil health

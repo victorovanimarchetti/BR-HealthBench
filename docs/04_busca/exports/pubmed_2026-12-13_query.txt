@@ -1,0 +1,5 @@
+(Brazil[tiab] OR Brazil[mh] OR Brazilian[tiab] OR SIVEP[tiab] OR SINASC[tiab] OR SINAN[tiab] OR DATASUS[tiab] OR "SIH-SUS"[tiab] OR "SIH/SUS"[tiab]) AND (predict*[tiab] OR prognos*[tiab] OR "machine learning"[tiab] OR "deep learning"[tiab] OR "risk score"[tiab] OR score[ti] OR nomogram[tiab] OR "risk model"[tiab]) AND (AUC[tiab] OR AUROC[tiab] OR "area under"[tiab] OR "C-statistic"[tiab] OR "C statistic"[tiab] OR "ROC"[tiab] OR "receiver operating"[tiab] OR "c-index"[tiab] OR discriminat*[tiab] OR "ROC Curve"[mh])
+
+Data final: 2026/12/13
+Rodado em: 2026-12-13
+Registros: 1589
