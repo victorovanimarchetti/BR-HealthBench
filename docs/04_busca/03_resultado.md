@@ -97,7 +97,7 @@ prevalência natural. As tabelas processadas estão no próprio repositório e b
 
 | Estudo | Base | Vazamento | Por quê |
 |---|---|---|---|
-| Baqui 2021, *Sci Rep* | SIVEP-Gripe 2020 | **incerto (revisores discordam)** | Não usa UTI nem ventilação. A variável de carga hospitalar conta as internações da semana da admissão, incluindo as posteriores ao paciente. A conferência cega tratou isso como ressalva menor e julgou "sem vazamento" |
+| Baqui 2021, *Sci Rep* | SIVEP-Gripe 2020 (extrato de 21/09/2020) | **incerto** (decisão do Victor, 13/12/2026) | Alvo: óbito contra cura (`EVOLUCAO`) em internados com RT-PCR positivo e desfecho fechado. O artigo não declara momento da predição: é um estudo de comparação de fatores de risco, e "admissão" é inferência. A carga hospitalar (`Overload`) conta os internados da unidade na semana da notificação, inclusive os posteriores ao paciente, e só entre casos já encerrados; quem morre encerra antes. Sem UTI nem ventilação |
 | Rodrigues 2024, *BMC Public Health* | SINAN-TB | sim (c) | Subamostragem 1:1 na base inteira antes da divisão; o teste fica balanceado |
 | Lages dos Santos 2025, *PeerJ Comput Sci* | SIVEP-Gripe, menores de 18 anos | sim (a, c) | "Time for outcome" entra entre os preditores; seleção de variáveis feita na base inteira |
 
@@ -207,7 +207,7 @@ A visibilidade dos 16 repositórios e do repositório de Baqui foi conferida: to
 
 | Tarefa | Comparador | Achado |
 |---|---|---|
-| COVID-19 adultos | Baqui 2021 | dado A, código, vazamento incerto (revisores discordam) |
+| COVID-19 adultos | Baqui 2021 | dado A, código, vazamento incerto: carga hospitalar com internações posteriores e só casos encerrados; sem momento da predição declarado |
 | COVID-19 menores de 20 anos | Oliveira 2022 | sem código; imputação possivelmente conjunta (incerto) |
 | Influenza 2024 | Sardinha 2026 | vazamento (a): oseltamivir no modelo final; desempenho só aparente |
 | Baixo peso | Almeida 2026 | vazamento (a) para uso antes do parto: idade gestacional e anomalia registradas no parto |
@@ -220,12 +220,10 @@ A visibilidade dos 16 repositórios e do repositório de Baqui foi conferida: to
 
 ## Para decidir
 
-1. **Baqui 2021:** manter "incerto" ou aceitar "sem vazamento com ressalva". Se aceitar, ele vira o
-   único artigo revisado por pares com dado A, código e sem vazamento.
-2. **Repositório `dengchiknorth`:** tornar público ou manter privado.
-3. **Linkage SINASC–SIM** com as chaves usadas como preditores: tratar como vazamento ou como
+1. **Repositório `dengchiknorth`:** tornar público ou manter privado.
+2. **Linkage SINASC–SIM** com as chaves usadas como preditores: tratar como vazamento ou como
    ressalva.
-4. **Tarefa SIH do benchmark com `DIAG_SECUN`:** retirar o campo e rodar de novo, ou declarar.
+3. **Tarefa SIH do benchmark com `DIAG_SECUN`:** retirar o campo e rodar de novo, ou declarar.
 
 ## Arquivos
 
