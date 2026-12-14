@@ -7,7 +7,8 @@ temporal) e comparação com o AUROC publicado de um estudo com dado real.
 **Status (13/12/2026):** as tarefas agora saem da revisão da literatura (`docs/04_busca`).
 - **Candidatos e grupos:** os 89 estudos e repositórios com dado público formaram 30 grupos.
 - **Tarefas:** 21 grupos viraram 22 tarefas, mais uma variante de comparação; os outros 9 ficaram de fora, com o motivo registrado (`docs/05_catalogo_tarefas.md`).
-- **Linhas de base:** rodadas nas 23, com regressão logística e XGBoost, nos protocolos de validação cruzada e temporal.
+- **Tudo fixo menos o modelo:** coorte, preditores, pré-processamento e partições ficam em código. `tarefas.prepara(tarefa, protocolo, dobra)` devolve a matriz pronta.
+- **Linhas de base:** regressão logística e XGBoost, como exemplos, nas 23 tarefas.
 - **Dados:** 171 arquivos de fontes abertas, sem cadastro, com SHA-256 em `docs/manifesto_dados.csv`.
 - **Leitor de `.dbc`:** além do `pyreaddbc` (Linux/WSL), funciona `datasus-dbc` no Windows com Python ≤ 3.12.
 

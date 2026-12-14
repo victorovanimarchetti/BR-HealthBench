@@ -19,9 +19,12 @@ de cada coorte estão em `resultados/tabela1_coortes.csv` e os das linhas de bas
 4. **Definição da coorte:** segue o estudo de origem sempre que ele não vaza (definição de
    vazamento no protocolo da busca). Se vazava, a variável saiu e a docstring diz qual saiu.
    O momento da predição é declarado em cada tarefa.
-5. **Partições fixas:**
-   - validação cruzada estratificada em 5 dobras, com semente 0;
-   - validação temporal com corte declarado por tarefa (`CORTE` em `src/linhas_de_base.py`).
+5. **Tudo fixo menos o modelo** (`src/tarefas.py`):
+   - partições: validação cruzada estratificada em 5 dobras, semente 0, e validação temporal com corte declarado por tarefa (`CORTE`), em `particoes()`;
+   - pré-processamento ajustado só no treino de cada partição, em `prepara()`: categóricas em uma coluna por nível mais faltante; numéricas com a mediana do treino no faltante, indicador de faltante e padronização.
+
+   Quem usa o benchmark recebe `X_treino, y_treino, X_teste, y_teste` prontos e só troca o
+   modelo. A regressão logística e o XGBoost de `src/linhas_de_base.py` são exemplos dessa troca.
 
 ## Grupos que viraram tarefa
 

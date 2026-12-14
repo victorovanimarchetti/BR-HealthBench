@@ -695,6 +695,90 @@ TAREFAS.update({
 })
 
 
+# ============================================================================= particoes e pre-processamento
+# Parte da definicao da tarefa, igual para qualquer modelo: quem usa o benchmark recebe a matriz
+# pronta de cada particao e so troca o modelo. Toda transformacao e ajustada no treino da
+# particao e aplicada ao teste.
+
+CATEGORICAS = {"raca", "escolaridade", "regiao", "estado_civil", "grupo_dx", "dx_cid", "uf", "capitulo_cid",
+               "especialidade_leito", "proc_grupo", "natureza_hospital", "apresentacao", "forma_clinica",
+               "modo_deteccao", "baciloscopia", "situacao_trabalho", "grupo_cid_f", "subcategoria"}
+# corte temporal por tarefa: periodos >= corte vao para o teste
+CORTE = {"sinan_tb_abandono": "2020", "sinan_lv_obito": "2012", "sivep_covid_obito": "2020-08",
+         "sivep_covid_obito_pediatrico": "onda2_2021", "sivep_influenza_obito_2024": "2024-07",
+         "sinasc_baixo_peso": "2023", "sinasc_baixo_peso_ao_nascer": "2023", "sih_obito_idoso_cardiovascular": "2012",
+         "sivep_srag_obito": "2023-09", "sinasc_prematuridade": "2023", "sinasc_anomalia_congenita": "2023",
+         "sinasc_cesarea": "2023", "sinasc_apgar5_baixo": "2023", "sih_obito_hospitalar": "2012",
+         "sih_permanencia_prolongada": "2012", "sih_alto_custo": "2012", "sih_obito_cancer_colo_utero": "2012",
+         "sinan_chikungunya_confirmacao": "2021", "sinan_chikungunya_obito": "2021",
+         "sinan_leptospirose_confirmacao": "2022", "sinan_hanseniase_incapacidade": "2021",
+         "sinan_transtorno_mental_afastamento": "2019", "sinan_tb_desfecho_desfavoravel": "2020"}
+N_DOBRAS = 5
+
+
+def particoes(nome: str, c: pd.DataFrame | None = None):
+    """Particoes fixas da tarefa: ('cv', k) para k = 0..4 (estratificada, semente 0) e
+    ('temporal', 0). Devolve {(protocolo, k): mascara_booleana_do_teste}."""
+    c = carrega(nome) if c is None else c
+    y = c["outcome"].to_numpy()
+    rng = np.random.default_rng(0)
+    dobra = np.empty(len(y), int)
+    for g in (np.where(y == 1)[0], np.where(y == 0)[0]):
+        dobra[rng.permutation(g)] = np.arange(len(g)) % N_DOBRAS
+    P = {("cv", k): dobra == k for k in range(N_DOBRAS)}
+    if nome in CORTE:
+        P[("temporal", 0)] = (c["periodo"] >= CORTE[nome]).to_numpy()
+    return P
+
+
+def _ajusta_transformacao(Xtr: pd.DataFrame):
+    """Categoricas: uma coluna por nivel visto no treino, mais faltante. Numericas: mediana do
+    treino no faltante, indicador de faltante (se houve faltante no treino) e padronizacao."""
+    regras = []
+    for col in Xtr.columns:
+        v = Xtr[col]
+        if col in CATEGORICAS:
+            regras.append((col, "cat", sorted(v.dropna().unique())))
+        else:
+            med = v.median()
+            med = 0.0 if pd.isna(med) else float(med)
+            m, dp = v.mean(), v.std()
+            m = med if pd.isna(m) else float(m)
+            dp = 1.0 if (pd.isna(dp) or dp == 0) else float(dp)
+            regras.append((col, "num", (med, m, dp, bool(v.isna().any()))))
+    return regras
+
+
+def _aplica_transformacao(X: pd.DataFrame, regras) -> pd.DataFrame:
+    out = {}
+    for col, tipo, par in regras:
+        v = X[col]
+        if tipo == "cat":
+            for nivel in par:
+                out[f"{col}={nivel:g}"] = (v == nivel).astype(np.float32)
+            out[f"{col}=faltante"] = v.isna().astype(np.float32)
+        else:
+            med, m, dp, ind = par
+            out[col] = ((v.fillna(med) - m) / dp).astype(np.float32)
+            if ind:
+                out[f"{col}_faltante"] = v.isna().astype(np.float32)
+    return pd.DataFrame(out, index=X.index)
+
+
+def prepara(nome: str, protocolo: str = "temporal", dobra: int = 0, c: pd.DataFrame | None = None):
+    """Matriz pronta para o modelo: (X_treino, y_treino, X_teste, y_teste), com o
+    pre-processamento fixo do benchmark ajustado so no treino da particao.
+
+        Xtr, ytr, Xte, yte = prepara("sinan_lv_obito", "cv", 0)
+    """
+    c = carrega(nome) if c is None else c
+    te = particoes(nome, c)[(protocolo, dobra)]
+    X = c.drop(columns=["outcome", "periodo"])
+    y = c["outcome"].to_numpy()
+    regras = _ajusta_transformacao(X[~te])
+    return _aplica_transformacao(X[~te], regras), y[~te], _aplica_transformacao(X[te], regras), y[te]
+
+
 def constroi(nomes=None) -> pd.DataFrame:
     COORTES.mkdir(parents=True, exist_ok=True)
     resumo = []

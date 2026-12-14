@@ -1,4 +1,6 @@
-"""Linhas de base do benchmark: regressao logistica e XGBoost, em dois protocolos fixos.
+"""Linhas de base do benchmark: regressao logistica e XGBoost sobre a matriz pronta de cada
+particao (`tarefas.prepara`), nos dois protocolos fixos. Os modelos sao exemplos; a tarefa,
+as particoes e o pre-processamento sao do benchmark.
 
   cv        validacao cruzada estratificada 5 vezes (semente 0); IC 95% do AUROC pela
             variancia entre dobras com a correcao de Nadeau e Bengio (k = 5, teste/treino = 1/4)
@@ -22,41 +24,8 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 import tarefas as T
 
 RES = T.RAIZ / "resultados"
-CATEGORICAS = {"raca", "escolaridade", "regiao", "estado_civil", "grupo_dx", "dx_cid", "uf", "capitulo_cid",
-               "especialidade_leito", "proc_grupo", "natureza_hospital", "apresentacao", "forma_clinica",
-               "modo_deteccao", "baciloscopia", "situacao_trabalho", "grupo_cid_f", "subcategoria"}
-# corte temporal por tarefa: periodos >= corte vao para o teste
-CORTE = {"sinan_tb_abandono": "2020", "sinan_lv_obito": "2012", "sivep_covid_obito": "2020-08", "sivep_covid_obito_pediatrico": "onda2_2021",
-         "sivep_influenza_obito_2024": "2024-07", "sinasc_baixo_peso": "2023", "sinasc_baixo_peso_ao_nascer": "2023",
-         "sih_obito_idoso_cardiovascular": "2012",
-         # tarefas derivadas da revisao
-         "sivep_srag_obito": "2023-09", "sinasc_prematuridade": "2023", "sinasc_anomalia_congenita": "2023",
-         "sinasc_cesarea": "2023", "sinasc_apgar5_baixo": "2023", "sih_obito_hospitalar": "2012",
-         "sih_permanencia_prolongada": "2012", "sih_alto_custo": "2012", "sih_obito_cancer_colo_utero": "2012",
-         "sinan_dengue_confirmacao": "2019", "sinan_chikungunya_confirmacao": "2021", "sinan_chikungunya_obito": "2021",
-         "sinan_leptospirose_confirmacao": "2022", "sinan_hanseniase_incapacidade": "2021",
-         "sinan_transtorno_mental_afastamento": "2019", "sinan_tb_desfecho_desfavoravel": "2020"}
 XGB = {"objective": "binary:logistic", "eta": 0.05, "max_depth": 4, "min_child_weight": 5,
        "subsample": 0.8, "colsample_bytree": 0.8, "lambda": 1.0, "nthread": 4, "verbosity": 0, "seed": 0}
-
-
-def _matriz_lr(X: pd.DataFrame, ref: pd.DataFrame) -> np.ndarray:
-    """Logistica: categoricas em one-hot, faltante como categoria propria; numericas com
-    imputacao pela mediana do treino e indicador de faltante; padronizacao pelo treino."""
-    partes = []
-    for c in X.columns:
-        if c in CATEGORICAS:
-            niveis = sorted(ref[c].dropna().unique())
-            partes += [(X[c] == v).astype(float).to_numpy() for v in niveis[1:]]
-            partes.append(X[c].isna().astype(float).to_numpy())
-        else:
-            med = ref[c].median()
-            v = X[c].fillna(med if pd.notna(med) else 0.0).to_numpy(float)
-            m, s = ref[c].mean(), ref[c].std()
-            partes.append((v - (m if pd.notna(m) else 0)) / (s if s and pd.notna(s) and s > 0 else 1))
-            if ref[c].isna().any():
-                partes.append(X[c].isna().astype(float).to_numpy())
-    return np.column_stack(partes)
 
 
 def _xgb(Xtr, ytr, Xte):
@@ -82,55 +51,40 @@ def _metricas(y, p):
             "brier": float(np.mean((p - y) ** 2)), "slope": float(slope)}
 
 
-def _ajusta(Xtr_df, ytr, Xte_df):
-    A, B = _matriz_lr(Xtr_df, Xtr_df), _matriz_lr(Xte_df, Xtr_df)
+def _ajusta(Xtr, ytr, Xte):
+    """Os dois modelos recebem a mesma matriz, pronta pelo pre-processamento da tarefa."""
+    A, B = Xtr.to_numpy(np.float32), Xte.to_numpy(np.float32)
     lr = LogisticRegression(max_iter=2000, C=1.0).fit(A, ytr)
-    p_xgb, n = _xgb(Xtr_df.to_numpy(float), ytr, Xte_df.to_numpy(float))
-    out = {"logistica": lr.predict_proba(B)[:, 1], "xgboost": p_xgb}
-    if "hemorragia" in Xte_df and "esplenomegalia" in Xte_df:  # escore publicado da LV, sem ajuste
-        esc = T.escore_coura_vital(Xte_df).astype(float)
-        out["escore_coura_vital"] = (esc + 0.5) / 15.0  # escala 0-1 so para as metricas; AUROC nao muda
-    return out
+    p_xgb, _ = _xgb(A, ytr, B)
+    return {"logistica": lr.predict_proba(B)[:, 1], "xgboost": p_xgb}
 
 
 def avalia(nome: str) -> pd.DataFrame:
     c = T.carrega(nome)
-    y = c["outcome"].to_numpy()
-    X = c.drop(columns=["outcome", "periodo"])
-    linhas = []
-    # protocolo cv
-    rng = np.random.default_rng(0)
-    fold = np.empty(len(y), int)
-    for g in (np.where(y == 1)[0], np.where(y == 0)[0]):
-        fold[rng.permutation(g)] = np.arange(len(g)) % 5
-    por = {}
-    for k in range(5):
-        te, tr = fold == k, fold != k
-        preds = _ajusta(X[tr], y[tr], X[te])
+    linhas, por = [], {}
+    for (protocolo, k), te in T.particoes(nome, c).items():
+        Xtr, ytr, Xte, yte = T.prepara(nome, protocolo, k, c)
+        preds = _ajusta(Xtr, ytr, Xte)
+        if nome == "sinan_lv_obito":  # escore publicado, sem ajuste, sobre as variaveis cruas do teste
+            esc = T.escore_coura_vital(c[te]).astype(float)
+            preds["escore_coura_vital"] = (esc + 0.5) / 15.0  # escala 0-1 so para as metricas; AUROC nao muda
         for m, p in preds.items():
-            por.setdefault(m, []).append(_metricas(y[te], p))
-    for m, lst in por.items():
-        df = pd.DataFrame(lst)
-        meia = stats.t.ppf(0.975, 4) * np.sqrt(df["auroc"].var(ddof=1) * (1 / 5 + 1 / 4))
-        linhas.append({"tarefa": nome, "protocolo": "cv", "modelo": m, **df.mean().to_dict(),
-                       "auroc_li": df["auroc"].mean() - meia, "auroc_ls": df["auroc"].mean() + meia,
-                       "n_treino": int((fold != 0).sum()), "n_teste": int((fold == 0).sum())})
-    # protocolo temporal
-    if nome in CORTE:
-        te = (c["periodo"] >= CORTE[nome]).to_numpy()
-        preds = _ajusta(X[~te], y[~te], X[te])
-        rng = np.random.default_rng(1)
-        for m, p in preds.items():
-            met = _metricas(y[te], p)
-            yt = y[te]
-            boot = []
+            por.setdefault((protocolo, m), []).append((_metricas(yte, p), yte, p, len(ytr), len(yte)))
+    for (protocolo, m), lst in por.items():
+        df = pd.DataFrame([r[0] for r in lst])
+        if protocolo == "cv":
+            meia = stats.t.ppf(0.975, 4) * np.sqrt(df["auroc"].var(ddof=1) * (1 / 5 + 1 / 4))
+            li, ls = df["auroc"].mean() - meia, df["auroc"].mean() + meia
+        else:  # bootstrap do conjunto de teste temporal
+            _, yt, p, _, _ = lst[0]
+            rng, boot = np.random.default_rng(1), []
             for _ in range(1000):
                 i = rng.integers(0, len(yt), len(yt))
                 if 0 < yt[i].sum() < len(i):
                     boot.append(roc_auc_score(yt[i], p[i]))
-            linhas.append({"tarefa": nome, "protocolo": "temporal", "modelo": m, **met,
-                           "auroc_li": np.percentile(boot, 2.5), "auroc_ls": np.percentile(boot, 97.5),
-                           "n_treino": int((~te).sum()), "n_teste": int(te.sum())})
+            li, ls = np.percentile(boot, 2.5), np.percentile(boot, 97.5)
+        linhas.append({"tarefa": nome, "protocolo": protocolo, "modelo": m, **df.mean().to_dict(),
+                       "auroc_li": li, "auroc_ls": ls, "n_treino": lst[0][3], "n_teste": lst[0][4]})
     return pd.DataFrame(linhas)
 
 

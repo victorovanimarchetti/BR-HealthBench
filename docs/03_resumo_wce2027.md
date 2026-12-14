@@ -25,13 +25,13 @@ Os sistemas nacionais de informação em saúde do Brasil publicam registros ind
 Revisar os estudos de predição feitos com dados públicos de saúde do Brasil e transformar as tarefas que eles abordam num benchmark aberto e reprodutível.
 
 **Métodos**
-Buscamos estudos de predição de desfecho binário individual com dados brasileiros de saúde no PubMed, na LILACS, no arXiv, em servidores de preprints, nos anais da Sociedade Brasileira de Computação e no GitHub, até dezembro de 2026. Avaliamos dado aberto, código aberto e vazamento. Os estudos com dado baixável sem cadastro foram agrupados por sistema de informação e desfecho. Cada grupo que podia ser montado com arquivos públicos, sem relacionamento de bases, virou uma tarefa, com a população e o desfecho do estudo de origem e sem preditores registrados depois do momento da predição. As tarefas têm partições fixas de validação cruzada em cinco partes e uma divisão temporal. As linhas de base de regressão logística e gradient boosting (XGBoost) são relatadas pelo AUROC na validação temporal.
+Buscamos estudos de predição de desfecho binário individual com dados brasileiros de saúde no PubMed, na LILACS, no arXiv, em servidores de preprints, nos anais da Sociedade Brasileira de Computação e no GitHub, até dezembro de 2026. Avaliamos dado aberto, código aberto e vazamento. Os estudos com dado baixável sem cadastro foram agrupados por sistema de informação e desfecho em problemas de predição. Cada problema que podia ser montado com arquivos públicos, sem relacionamento de bases, virou uma tarefa, com a população e o desfecho do estudo de origem e sem preditores registrados depois do momento da predição. Coorte, preditores, pré-processamento (ajustado no treino) e partições fixas (validação cruzada em cinco partes e divisão temporal) estão definidos em código, e só o modelo muda. As linhas de base de regressão logística e gradient boosting (XGBoost) são relatadas pelo AUROC na validação temporal.
 
 **Resultados**
-Dos 5.272 registros, 107 estudos foram lidos no texto completo. Destes, 47 usavam dado público; três desses compartilharam código, e os três tinham vazamento possível ou confirmado. Com 42 repositórios do GitHub de dado público, somamos 89 estudos, que formaram 30 grupos. Vinte e um grupos (62 estudos) viraram 22 tarefas nos sistemas de vigilância da síndrome respiratória aguda grave, de nascidos vivos, de internações hospitalares e de agravos de notificação. As tarefas foram montadas com 171 arquivos públicos (1,2 GB), com coortes de 14.254 a 2,7 milhões de registros e frequência do desfecho de 0,9% a 67,8%. Nove grupos (27 estudos) ficaram de fora porque exigiam relacionamento de bases, eram inquéritos autorrelatados, eram dados estaduais sem versão, tinham download protegido por CAPTCHA ou não tinham tarefa de predição. O AUROC temporal do gradient boosting foi de 0,58 (anomalia congênita) a 0,96 (internação de alto custo), com mediana de 0,77. Ele superou a regressão logística em todas as tarefas, com ganho mediano de 0,014. A validação cruzada superestimou o desempenho temporal em até 0,09.
+Dos 5.272 registros, 107 estudos foram lidos no texto completo. Destes, 47 usavam dado público; três desses compartilharam código, e os três tinham vazamento possível ou confirmado. Com 42 repositórios do GitHub de dado público, somamos 89 estudos sobre 30 problemas de predição; 62 estudos, sobre 21 problemas, viraram 22 tarefas nos sistemas de vigilância da síndrome respiratória aguda grave, de nascidos vivos, de internações hospitalares e de agravos de notificação. As tarefas foram montadas com 171 arquivos públicos (1,2 GB), com coortes de 14.254 a 2,7 milhões de registros e frequência do desfecho de 0,9% a 67,8%. Nove problemas (27 estudos) ficaram de fora porque exigiam relacionamento de bases, eram inquéritos autorrelatados, eram dados estaduais sem versão, tinham download protegido por CAPTCHA ou não tinham tarefa de predição. O AUROC temporal do gradient boosting foi de 0,58 (anomalia congênita) a 0,96 (internação de alto custo), com mediana de 0,77. Ele superou a regressão logística em todas as tarefas, com ganho mediano de 0,014. A validação cruzada superestimou o desempenho temporal em até 0,08.
 
 **Conclusões e implicações para a ação**
-Os estudos de predição com dados públicos do Brasil se concentram em poucas tarefas e raramente são reprodutíveis de ponta a ponta. O benchmark transforma essas tarefas em problemas comuns, com partições fixas e resultados de referência, para que novos modelos sejam comparados nas mesmas condições.
+Os estudos de predição com dados públicos do Brasil se concentram em poucas tarefas e raramente são reprodutíveis de ponta a ponta. O benchmark fixa tudo menos o modelo, para que novos modelos sejam comparados nas mesmas condições.
 
 ---
 
@@ -50,23 +50,24 @@ Laboratory of Big Data and Predictive Analytics in Health (LABDAPS), School of P
 **Keywords:** Clinical prediction models; Benchmarking; Health information systems; Machine learning; Brazil
 
 **Background**
-Brazil's national health information systems publish de-identified individual records widely used for prediction models, but each study builds its own cohort, so models cannot be compared.
+Brazil's national health information systems publish de-identified individual records widely used for prediction, but each study builds its own cohort, so models cannot be compared.
 
 **Objective**
 To review prediction studies on Brazilian public health data and turn the tasks they address into an open, reproducible benchmark.
 
 **Methods**
-We searched PubMed, LILACS, arXiv, preprint servers, Brazilian Computer Society proceedings and GitHub (to December 2026) for individual binary prediction studies on Brazilian health data, assessing open data, open code and leakage. Studies with data downloadable without registration were grouped by information system and outcome. Each group buildable from public files without record linkage became a task, following the source population and outcome and excluding predictors recorded after prediction time. Tasks have fixed five-fold and temporal splits. Logistic regression and gradient boosting (XGBoost) baselines are reported as temporal-validation AUROC.
+We searched PubMed, LILACS, arXiv, preprint servers, Brazilian Computer Society proceedings and GitHub (to December 2026) for individual binary prediction studies on Brazilian health data, assessing open data, open code and leakage. Studies with data downloadable without registration were grouped by information system and outcome into prediction problems. Each problem buildable from public files without record linkage became a task, following the source population and outcome and excluding predictors recorded after prediction time. Cohort, predictors, preprocessing (fitted on training data) and five-fold and temporal splits are fixed in code; only the model changes. Logistic regression and XGBoost baselines are reported as temporal-validation AUROC.
 
 **Results**
-Of 5,272 records, 107 studies were read in full. Forty-seven used public data; three of these shared code, and all three had possible or confirmed leakage. Adding 42 public-data GitHub repositories gave 89 studies in 30 groups. Twenty-one groups (62 studies) became 22 tasks in the respiratory illness, live birth, hospital admission and notifiable disease systems, built from 171 public files (1.2 GB); cohorts had 14,254 to 2.7 million records and 0.9–67.8% outcome frequency. Nine groups (27 studies) were excluded: record linkage required, self-reported surveys, unversioned state data, CAPTCHA-protected download, or no prediction task. Gradient boosting temporal AUROC ranged from 0.58 (congenital anomaly) to 0.96 (high-cost admission), median 0.77, exceeding logistic regression in every task (median gain 0.014). Cross-validation overstated temporal performance by up to 0.09.
+Of 5,272 records, 107 studies were read in full; 47 used public data, of which three shared code, all with possible or confirmed leakage. With 42 public-data GitHub repositories, 89 studies addressed 30 prediction problems; 62 studies, on 21 problems, became 22 tasks across four national information systems, built from 171 public files (1.2 GB); cohorts had 14,254 to 2.7 million records and 0.9–67.8% outcome frequency. Nine problems (27 studies) were excluded: record linkage required, self-reported surveys, unversioned state data, CAPTCHA-protected download, or no prediction task. XGBoost temporal AUROC ranged from 0.58 (congenital anomaly) to 0.96 (high-cost admission), median 0.77, exceeding logistic regression in every task (median gain 0.014). Cross-validation overstated temporal performance by up to 0.08.
 
 **Conclusions / Implications for action**
-Prediction studies on Brazilian public data concentrate on few tasks and are rarely reproducible end to end. The benchmark turns them into shared tasks with fixed splits and reference results, so new models are compared on equal terms.
+Prediction studies on Brazilian public data concentrate on few tasks and are rarely reproducible end to end. The benchmark fixes everything but the model, so new models are compared on equal terms.
 
 ---
 
 > **Para conferir antes de enviar (pt):**
+> - **Pré-processamento fixo (14/12/2026):** coorte, preditores, pré-processamento e partições ficam em `src/tarefas.py` (`particoes`, `prepara`); só o modelo muda. As linhas de base foram rodadas de novo sobre a matriz pronta, e os números do resumo se mantiveram, salvo a diferença máxima entre validação cruzada e temporal, que caiu de 0,09 para 0,08.
 > - **Estrutura (13/12/2026):** os Resultados seguem uma linha só:
 >   1. revisão;
 >   2. grupos de estudos;
@@ -83,7 +84,7 @@ Prediction studies on Brazilian public data concentrate on few tasks and are rar
 > - **Contagens e desempenho:**
 >   - as **22 tarefas** não contam a variante de baixo peso com variáveis do parto, que serve só para a comparação com o estudo publicado;
 >   - as estatísticas de AUROC são do XGBoost na validação temporal, nessas 22 tarefas;
->   - a "superestimação de até 0,09" é a diferença entre a validação cruzada e a temporal no óbito por chikungunya (0,818 contra 0,730).
+>   - a "superestimação de até 0,08" é a diferença entre a validação cruzada e a temporal no óbito por chikungunya (0,818 contra 0,733).
 > - **Dengue fora:** o arquivo público do DATASUS não traz os descartados, então a tarefa "confirmado vs. descartado" não se monta. O grupo de arbovirose ficou só com a chikungunya.
 > - **Alto custo (0,96):** o valor da AIH é tabelado pelo procedimento, e o procedimento solicitado entra como preditor da admissão. Não é vazamento, mas explica o número alto.
 > - **Tarefa cardiovascular (SIH):** ainda usa o diagnóstico secundário (`DIAG_SECUN`), codificado na alta. As tarefas de SIH novas não usam. **Decisão pendente:** retirar e rodar de novo, ou declarar.
