@@ -2,7 +2,7 @@
 >
 > O sintético já pede oral e o do mestrado (desbalanceamento) vai como pôster; este seria o **segundo pôster**, o que esgota a cota de quem apresenta.
 >
-> **Base:** busca em `04_busca/03_resultado.md` (13/12/2026); coortes em `resultados/tabela1_coortes.csv`; arquivos em `docs/manifesto_dados.csv`. O resumo não traz números de desempenho.
+> **Base:** busca em `04_busca/03_resultado.md` (13/12/2026); coortes em `resultados/tabela1_coortes.csv`; arquivos em `docs/manifesto_dados.csv`. Tarefas derivadas da revisão em `05_catalogo_tarefas.md`; desempenho em `resultados/linhas_de_base.csv`.
 >
 > **Área temática:** Artificial Intelligence and Data Science (Epidemiology methods). **Formato preferido:** pôster.
 
@@ -10,36 +10,36 @@
 
 **Versão em português (para aprovação; a inglesa abaixo é ajustada a partir dela)**
 
-**Título** (16 palavras)
+**Título** (18 palavras)
 
-Um benchmark reprodutível de tarefas de predição clínica construído com os sistemas públicos de informação em saúde do Brasil
+Um benchmark reprodutível de predição clínica derivado de uma revisão dos estudos com os sistemas públicos de informação em saúde do Brasil
 
 **Autores:** Victor Hugo Ovani Marchetti
 
 **Palavras-chave:** Modelos de predição clínica; Benchmarking; Sistemas de informação em saúde; Aprendizado de máquina; Brasil
 
 **Introdução**
-Os sistemas nacionais de informação em saúde do Brasil publicam registros desidentificados por paciente, muito usados para predição de risco, mas não existe uma referência comum e reprodutível para avaliar modelos com eles.
+Os sistemas nacionais de informação em saúde do Brasil publicam registros individuais desidentificados, muito usados para construir modelos de predição. Mas cada estudo monta a própria coorte, e os modelos não podem ser comparados entre si.
 
 **Objetivo**
-Revisar os estudos de predição feitos com dados públicos de saúde do Brasil, reunir os datasets que eles usam e construir com eles um benchmark aberto.
+Revisar os estudos de predição feitos com dados públicos de saúde do Brasil e transformar as tarefas que eles abordam num benchmark aberto e reprodutível.
 
 **Métodos**
-Buscamos no PubMed, na LILACS, no arXiv, em preprints, nos anais da Sociedade Brasileira de Computação e no GitHub, até dezembro de 2026, estudos de predição de desfecho binário individual com dados brasileiros de saúde, avaliando se o dado era baixável sem cadastro, se o código era aberto e se não havia vazamento (preditor registrado depois do momento da predição ou parte da definição do desfecho, ou pré-processamento antes da divisão treino/teste). A partir dos sistemas com comparador publicado, construímos tarefas cuja coorte, desfecho, momento da predição e campos proibidos (posteriores à predição) estão definidos em código, com cada arquivo bruto conferido pelo hash.
+Buscamos estudos de predição de desfecho binário individual com dados brasileiros de saúde no PubMed, na LILACS, no arXiv, em servidores de preprints, nos anais da Sociedade Brasileira de Computação e no GitHub, até dezembro de 2026. Avaliamos dado aberto, código aberto e vazamento. Os estudos com dado baixável sem cadastro foram agrupados por sistema de informação e desfecho. Cada grupo que podia ser montado com arquivos públicos, sem relacionamento de bases, virou uma tarefa, com a população e o desfecho do estudo de origem e sem preditores registrados depois do momento da predição. As tarefas têm partições fixas de validação cruzada em cinco partes e uma divisão temporal. As linhas de base de regressão logística e gradient boosting (XGBoost) são relatadas pelo AUROC na validação temporal.
 
 **Resultados**
-Dos 5.272 registros, 107 estudos de predição foram lidos no texto completo. O dado era público em 47; três destes compartilharam código, e os três tinham vazamento confirmado ou possível. Dos 126 repositórios do GitHub, 16 cumpriram os três critérios, nenhum ligado a artigo revisado por pares; não havia benchmark. Reunimos 127 arquivos públicos (1,1 GB) dos sistemas de vigilância da síndrome respiratória aguda grave, de nascidos vivos, de internações hospitalares e de agravos de notificação em sete tarefas, com 3,8 milhões de registros: óbito por COVID-19 em adultos (309.316 internações, 2020) e em menores de 20 anos (14.505), óbito por influenza (16.542; 2024–2025), baixo peso ao nascer (2.676.548 nascimentos; 2019–2023), óbito cardiovascular em idosos internados (421.919; 2011–2012), abandono do tratamento da tuberculose (317.086; 2015–2022) e óbito por leishmaniose visceral (33.876; 2007–2019). A frequência do desfecho variou de 8,7% a 34,8%. Cada tarefa tem partições fixas de validação cruzada estratificada em cinco partes e uma divisão temporal, e linhas de base de regressão logística e gradient boosting são fornecidas como referência.
+Dos 5.272 registros, 107 estudos foram lidos no texto completo. Destes, 47 usavam dado público; três desses compartilharam código, e os três tinham vazamento possível ou confirmado. Com 42 repositórios do GitHub de dado público, somamos 89 estudos, que formaram 30 grupos. Vinte e um grupos (62 estudos) viraram 22 tarefas nos sistemas de vigilância da síndrome respiratória aguda grave, de nascidos vivos, de internações hospitalares e de agravos de notificação. As tarefas foram montadas com 171 arquivos públicos (1,2 GB), com coortes de 14.254 a 2,7 milhões de registros e frequência do desfecho de 0,9% a 67,8%. Nove grupos (27 estudos) ficaram de fora porque exigiam relacionamento de bases, eram inquéritos autorrelatados, eram dados estaduais sem versão, tinham download protegido por CAPTCHA ou não tinham tarefa de predição. O AUROC temporal do gradient boosting foi de 0,58 (anomalia congênita) a 0,96 (internação de alto custo), com mediana de 0,77. Ele superou a regressão logística em todas as tarefas, com ganho mediano de 0,014. A validação cruzada superestimou o desempenho temporal em até 0,09.
 
 **Conclusões e implicações para a ação**
-Os estudos de predição com dados públicos de saúde do Brasil raramente são reprodutíveis de ponta a ponta. Este benchmark oferece arquivos públicos, tarefas e partições fixas e linhas de base para comparar novos modelos.
+Os estudos de predição com dados públicos do Brasil se concentram em poucas tarefas e raramente são reprodutíveis de ponta a ponta. O benchmark transforma essas tarefas em problemas comuns, com partições fixas e resultados de referência, para que novos modelos sejam comparados nas mesmas condições.
 
 ---
 
 **English version**
 
-**Title** (14 words)
+**Title** (17 words)
 
-A reproducible benchmark of clinical prediction tasks built on public Brazilian health information systems
+A reproducible clinical prediction benchmark derived from a review of studies using Brazilian public health information systems
 
 **Authors**
 
@@ -50,30 +50,48 @@ Laboratory of Big Data and Predictive Analytics in Health (LABDAPS), School of P
 **Keywords:** Clinical prediction models; Benchmarking; Health information systems; Machine learning; Brazil
 
 **Background**
-Brazil's national health information systems publish de-identified patient-level records widely used for risk prediction, but there is no shared, reproducible reference for evaluating models on them.
+Brazil's national health information systems publish de-identified individual records widely used for prediction models, but each study builds its own cohort, so models cannot be compared.
 
 **Objective**
-To review prediction studies on Brazilian public health data, assemble the datasets they use, and build an open benchmark from them.
+To review prediction studies on Brazilian public health data and turn the tasks they address into an open, reproducible benchmark.
 
 **Methods**
-We searched PubMed, LILACS, arXiv, preprints, Brazilian Computer Society proceedings and GitHub to December 2026 for individual-level binary prediction studies on Brazilian health data, assessing whether data were downloadable without registration, code was open, and leakage was absent (predictors recorded after the prediction time or defining the outcome, or preprocessing before the train–test split). From systems with published comparators, we built tasks whose cohort, outcome, prediction time and forbidden post-prediction fields are defined in code, with each raw file verified by hash.
+We searched PubMed, LILACS, arXiv, preprint servers, Brazilian Computer Society proceedings and GitHub (to December 2026) for individual binary prediction studies on Brazilian health data, assessing open data, open code and leakage. Studies with data downloadable without registration were grouped by information system and outcome. Each group buildable from public files without record linkage became a task, following the source population and outcome and excluding predictors recorded after prediction time. Tasks have fixed five-fold and temporal splits. Logistic regression and gradient boosting (XGBoost) baselines are reported as temporal-validation AUROC.
 
 **Results**
-Of 5,272 records, 107 prediction studies were read in full. Data were public in 47; three of these shared code, and all three had definite or possible leakage. Of 126 GitHub repositories, 16 met all three criteria, none linked to a peer-reviewed paper; no benchmark existed. We assembled 127 public files (1.1 GB) from the respiratory illness surveillance, live birth, hospital admission and notifiable disease systems into seven tasks totalling 3.8 million records: COVID-19 death in adults (309,316 admissions, 2020) and under 20 (14,505), influenza death (16,542; 2024–2025), low birth weight (2,676,548 births; 2019–2023), cardiovascular death in older inpatients (421,919; 2011–2012), tuberculosis loss to follow-up (317,086; 2015–2022) and visceral leishmaniasis death (33,876; 2007–2019). Event rates were 8.7–34.8%. Every task has fixed stratified five-fold splits and a temporal split, and logistic regression and gradient boosting baselines are provided as reference.
+Of 5,272 records, 107 studies were read in full. Forty-seven used public data; three of these shared code, and all three had possible or confirmed leakage. Adding 42 public-data GitHub repositories gave 89 studies in 30 groups. Twenty-one groups (62 studies) became 22 tasks in the respiratory illness, live birth, hospital admission and notifiable disease systems, built from 171 public files (1.2 GB); cohorts had 14,254 to 2.7 million records and 0.9–67.8% outcome frequency. Nine groups (27 studies) were excluded: record linkage required, self-reported surveys, unversioned state data, CAPTCHA-protected download, or no prediction task. Gradient boosting temporal AUROC ranged from 0.58 (congenital anomaly) to 0.96 (high-cost admission), median 0.77, exceeding logistic regression in every task (median gain 0.014). Cross-validation overstated temporal performance by up to 0.09.
 
 **Conclusions / Implications for action**
-Prediction studies on Brazilian public health data are rarely reproducible end to end. This benchmark offers public files, fixed tasks and splits, and baselines against which new models can be compared.
+Prediction studies on Brazilian public data concentrate on few tasks and are rarely reproducible end to end. The benchmark turns them into shared tasks with fixed splits and reference results, so new models are compared on equal terms.
 
 ---
 
 > **Para conferir antes de enviar (pt):**
-> - **Estrutura (13/12/2026):** Resultados seguem a ordem do trabalho: revisão, datasets reunidos, benchmark. Sem números de desempenho; as linhas de base entram numa frase, como referência. Corpo em inglês: 299 palavras.
-> - **Fontes dos números:** busca em `04_busca/03_resultado.md`; registros, períodos e frequência do desfecho em `resultados/tabela1_coortes.csv`; arquivos e tamanho em `docs/manifesto_dados.csv` (127 arquivos de dados, sem os 3 PDFs de documentação). Os 3,8 milhões somam as sete coortes; o baixo peso aparece uma vez (as duas variantes usam os mesmos nascimentos).
-> - **Período da COVID-19 em menores de 20 anos** (ondas de 2020 e 2021) ficou de fora por espaço.
-> - **Tarefa cardiovascular (SIH):** usa o diagnóstico secundário (`DIAG_SECUN`), codificado na alta. Enquanto o campo ficar, a frase "momento da predição definido em código" vale para ela só com essa ressalva. Decisão pendente: retirar e rodar de novo, ou declarar.
+> - **Estrutura (13/12/2026):** os Resultados seguem uma linha só:
+>   1. revisão;
+>   2. grupos de estudos;
+>   3. tarefas (incluídas e excluídas com motivo);
+>   4. números das linhas de base.
+>
+>   As tarefas agora saem da revisão; a regra está em `05_catalogo_tarefas.md`. Corpo em inglês: 299 palavras.
+> - **Fontes dos números:**
+>   - **revisão:** `04_busca/03_resultado.md`;
+>   - **candidatos e grupos:** 89 = 47 da literatura + 42 repositórios de dado público. São 30 grupos: 21 viraram tarefa (62 estudos) e 9 ficaram de fora (27 estudos);
+>   - **coortes:** `resultados/tabela1_coortes.csv`;
+>   - **desempenho:** `resultados/linhas_de_base.csv`;
+>   - **arquivos:** `docs/manifesto_dados.csv`. São 171 arquivos de dados, sem os PDFs e sem os 2 de dengue da tentativa descartada.
+> - **Contagens e desempenho:**
+>   - as **22 tarefas** não contam a variante de baixo peso com variáveis do parto, que serve só para a comparação com o estudo publicado;
+>   - as estatísticas de AUROC são do XGBoost na validação temporal, nessas 22 tarefas;
+>   - a "superestimação de até 0,09" é a diferença entre a validação cruzada e a temporal no óbito por chikungunya (0,818 contra 0,730).
+> - **Dengue fora:** o arquivo público do DATASUS não traz os descartados, então a tarefa "confirmado vs. descartado" não se monta. O grupo de arbovirose ficou só com a chikungunya.
+> - **Alto custo (0,96):** o valor da AIH é tabelado pelo procedimento, e o procedimento solicitado entra como preditor da admissão. Não é vazamento, mas explica o número alto.
+> - **Tarefa cardiovascular (SIH):** ainda usa o diagnóstico secundário (`DIAG_SECUN`), codificado na alta. As tarefas de SIH novas não usam. **Decisão pendente:** retirar e rodar de novo, ou declarar.
+> - **Relacionamento SINASC–SIM (9 estudos de óbito neonatal e infantil):** ficou fora por falta de identificador público confiável. **Decisão pendente.**
+> - **RHC-INCA:** o download tem reCAPTCHA. Se você baixar manualmente, as duas tarefas de câncer podem entrar.
 > - **Revisão com IA como revisor único**, com conferência cega dos 41 estudos com dado público ou com cadastro: não cabe no resumo; vai para o pôster.
-> - **Seu preprint de dengue e chikungunya** tem dado público e não tem vazamento, mas o repositório é privado; se ficar público, "os três tinham vazamento" continua certo, mas passa a existir um estudo que cumpre os três critérios, de autoria própria.
-> - **Autores:** o manuscrito só tem você. Incluir coautores, se houver; todos precisam aprovar antes do envio. A afiliação LABDAPS/FSP-USP segue a dos outros dois resumos; o projeto foi feito com a conta pessoal, sem Hapvida nem Doxa.
+> - **Seu preprint de dengue e chikungunya:** é um dos três estudos do grupo de arbovirose. Ele tem dado público e não tem vazamento, mas o repositório é privado.
+> - **Autores:** o manuscrito só tem você. Incluir coautores, se houver; todos precisam aprovar antes do envio. A afiliação LABDAPS/FSP-USP segue a dos outros dois resumos.
 > - **Cota de 2 pôsteres:** com este, o sintético (oral) e o do mestrado (pôster), você chega ao limite.
-> - **Licença do repositório** ainda não definida; o resumo não cita a URL (o congresso não aceita referências).
-> - Conflito de interesses: preencher no formulário da plataforma.
+> - **Licença do repositório:** ainda não definida. O resumo não cita a URL, porque o congresso não aceita referências.
+> - **Conflito de interesses:** preencher no formulário da plataforma.

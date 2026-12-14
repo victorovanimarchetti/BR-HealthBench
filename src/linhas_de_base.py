@@ -22,11 +22,20 @@ from sklearn.metrics import average_precision_score, roc_auc_score
 import tarefas as T
 
 RES = T.RAIZ / "resultados"
-CATEGORICAS = {"raca", "escolaridade", "regiao", "estado_civil", "grupo_dx", "dx_cid", "uf"}
+CATEGORICAS = {"raca", "escolaridade", "regiao", "estado_civil", "grupo_dx", "dx_cid", "uf", "capitulo_cid",
+               "especialidade_leito", "proc_grupo", "natureza_hospital", "apresentacao", "forma_clinica",
+               "modo_deteccao", "baciloscopia", "situacao_trabalho", "grupo_cid_f", "subcategoria"}
 # corte temporal por tarefa: periodos >= corte vao para o teste
 CORTE = {"sinan_tb_abandono": "2020", "sinan_lv_obito": "2012", "sivep_covid_obito": "2020-08", "sivep_covid_obito_pediatrico": "onda2_2021",
          "sivep_influenza_obito_2024": "2024-07", "sinasc_baixo_peso": "2023", "sinasc_baixo_peso_ao_nascer": "2023",
-         "sih_obito_idoso_cardiovascular": "2012"}
+         "sih_obito_idoso_cardiovascular": "2012",
+         # tarefas derivadas da revisao
+         "sivep_srag_obito": "2023-09", "sinasc_prematuridade": "2023", "sinasc_anomalia_congenita": "2023",
+         "sinasc_cesarea": "2023", "sinasc_apgar5_baixo": "2023", "sih_obito_hospitalar": "2012",
+         "sih_permanencia_prolongada": "2012", "sih_alto_custo": "2012", "sih_obito_cancer_colo_utero": "2012",
+         "sinan_dengue_confirmacao": "2019", "sinan_chikungunya_confirmacao": "2021", "sinan_chikungunya_obito": "2021",
+         "sinan_leptospirose_confirmacao": "2022", "sinan_hanseniase_incapacidade": "2021",
+         "sinan_transtorno_mental_afastamento": "2019", "sinan_tb_desfecho_desfavoravel": "2020"}
 XGB = {"objective": "binary:logistic", "eta": 0.05, "max_depth": 4, "min_child_weight": 5,
        "subsample": 0.8, "colsample_bytree": 0.8, "lambda": 1.0, "nthread": 4, "verbosity": 0, "seed": 0}
 

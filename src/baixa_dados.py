@@ -34,7 +34,7 @@ def url(arquivo: str) -> str:
         return f"{FTP}/SIHSUS/200801_/{'Doc' if nome.endswith('.pdf') else 'Dados'}/{nome}"
     if pasta == "sinasc":
         return f"{FTP}/SINASC/1996_/{'Doc' if nome.endswith('.pdf') else 'Dados/DNRES'}/{nome}"
-    if pasta == "sinan_lv":
+    if pasta in ("sinan_lv", "sinan_lept", "sinan_deng", "sinan_chik", "sinan_hans", "sinan_ment"):
         return f"{FTP}/SINAN/DADOS/FINAIS/{nome}"
     if pasta == "sinan_tb":
         return f"{FTP}/Dados_Abertos/SINAN/Tuberculose/csv/{nome}"

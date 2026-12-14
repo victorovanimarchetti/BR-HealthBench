@@ -4,16 +4,16 @@ Benchmark de predição clínica com dados públicos brasileiros de saúde: tare
 código, lista de preditores por momento da predição, partições fixas (validação cruzada e
 temporal) e comparação com o AUROC publicado de um estudo com dado real.
 
-**Status (19/10/2026):** benchmark completo e reconstruível por qualquer pessoa: 7 tarefas e uma
-variante de comparação (SINASC com dados do parto), coortes em código, linhas de base nos
-protocolos de validação cruzada e temporal, todas comparadas com o AUROC publicado. Todos os
-arquivos vêm de fontes abertas sem cadastro; `src/baixa_dados.py` baixa e confere o SHA-256 de
-cada um (130 de 130 conferem; URLs testadas em 19/10/2026). Manuscrito em `docs/02_manuscrito.md`.
-A tarefa FAPESP COVID-19 Data Sharing/BR foi descartada: exige cadastro e aceite de termos.
+**Status (13/12/2026):** as tarefas agora saem da revisão da literatura (`docs/04_busca`).
+- **Candidatos e grupos:** os 89 estudos e repositórios com dado público formaram 30 grupos.
+- **Tarefas:** 21 grupos viraram 22 tarefas, mais uma variante de comparação; os outros 9 ficaram de fora, com o motivo registrado (`docs/05_catalogo_tarefas.md`).
+- **Linhas de base:** rodadas nas 23, com regressão logística e XGBoost, nos protocolos de validação cruzada e temporal.
+- **Dados:** 171 arquivos de fontes abertas, sem cadastro, com SHA-256 em `docs/manifesto_dados.csv`.
+- **Leitor de `.dbc`:** além do `pyreaddbc` (Linux/WSL), funciona `datasus-dbc` no Windows com Python ≤ 3.12.
 
 Repositório público: https://github.com/victorovanimarchetti/BR-HealthBench (publicado em 19/10/2026).
 
-**Próximo passo bloqueante:** nenhum (falta só definir a licença do código).
+**Próximo passo bloqueante:** decidir o `DIAG_SECUN` da tarefa cardiovascular e o relacionamento SINASC–SIM; definir a licença.
 
 ## Tarefas
 

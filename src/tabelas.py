@@ -15,6 +15,23 @@ COMPARADOR = {
     "sih_obito_idoso_cardiovascular": ("Cordeiro & Martins 2018 (Rev Saude Publica)", "logistic model 1, apparent", 0.720, "385,784 / 13.0%"),
     "sinan_tb_abandono": ("Rodrigues 2024 (BMC Public Health)", "LightGBM/LR, 1:1 undersampled", 0.715, "243,726 / 17%"),
     "sinan_lv_obito": ("Coura-Vital 2014 (PLoS NTD)", "14-point score, 1/3 validation", 0.78, "18,501 / 6.2%"),
+    # tarefas derivadas da revisao: estudo ou repositorio de origem (AUROC publicado nao comparavel
+    # ou ausente; a comparacao direta fica para as oito tarefas acima)
+    "sinan_tb_desfecho_desfavoravel": ("3 studies (review)", "-", float("nan"), "-"),
+    "sivep_srag_obito": ("4 studies/repositories (review)", "-", float("nan"), "-"),
+    "sinasc_prematuridade": ("2 repositories (review)", "-", float("nan"), "-"),
+    "sinasc_anomalia_congenita": ("4 studies/repositories (review)", "-", float("nan"), "-"),
+    "sinasc_cesarea": ("2 studies/repositories (review)", "-", float("nan"), "-"),
+    "sinasc_apgar5_baixo": ("1 repository (review)", "-", float("nan"), "-"),
+    "sih_obito_hospitalar": ("9 studies/repositories (review)", "-", float("nan"), "-"),
+    "sih_permanencia_prolongada": ("1 repository (review)", "-", float("nan"), "-"),
+    "sih_alto_custo": ("1 repository (review)", "-", float("nan"), "-"),
+    "sih_obito_cancer_colo_utero": ("2 studies/repositories (review)", "-", float("nan"), "-"),
+    "sinan_chikungunya_confirmacao": ("2 studies (review)", "-", float("nan"), "-"),
+    "sinan_chikungunya_obito": ("1 repository (review)", "-", float("nan"), "-"),
+    "sinan_leptospirose_confirmacao": ("1 study (review)", "-", float("nan"), "-"),
+    "sinan_hanseniase_incapacidade": ("1 study (review)", "-", float("nan"), "-"),
+    "sinan_transtorno_mental_afastamento": ("3 studies (review)", "-", float("nan"), "-"),
 }
 ORDEM = list(COMPARADOR)
 
@@ -22,6 +39,8 @@ ORDEM = list(COMPARADOR)
 def tabela1() -> pd.DataFrame:
     linhas = []
     for t in ORDEM:
+        if not (T.COORTES / f"{t}.parquet").exists():
+            continue
         c = T.carrega(t)
         X = c.drop(columns=["outcome", "periodo"])
         linhas.append({"task": t, "records": len(c), "events": int(c["outcome"].sum()),

@@ -248,7 +248,7 @@ def _s(d, c):
     return d[c].astype(str).str.strip()
 
 
-def sinan_tb_abandono() -> pd.DataFrame:
+def sinan_tb_abandono(desfavoravel=False) -> pd.DataFrame:
     """Perda de seguimento (abandono) vs. cura no tratamento da TB pulmonar, SINAN-TB 2015-2022
     (comparador: Rodrigues et al., BMC Public Health 2024, AUROC 0,71-0,72 com subamostragem
     1:1 antes do split). Inclusao como o comparador: idade >= 18, forma pulmonar exclusiva,
@@ -270,7 +270,7 @@ def sinan_tb_abandono() -> pd.DataFrame:
     especial = ((_s(d, "POP_RUA") == "1") | (_s(d, "POP_LIBER") == "1") | (_s(d, "POP_SAUDE") == "1")
                 | (_s(d, "POP_IMIG") == "1") | _s(d, "CS_GESTANT").isin(["1", "2", "3", "4"]))
     m = ((idade >= 18) & (_s(d, "FORMA") == "1") & (_s(d, "TRATAMENTO") == "1") & ~especial & ~resist
-         & sit.isin([1, 2, 10]))
+         & sit.isin([1, 2, 3, 9, 10] if desfavoravel else [1, 2, 10]))
     d, idade, sit = d[m], idade[m], sit[m]
     sn = lambda c: pd.to_numeric(_s(d, c), errors="coerce").map({1: 1.0, 2: 0.0})
     X = pd.DataFrame(index=d.index)
@@ -291,7 +291,7 @@ def sinan_tb_abandono() -> pd.DataFrame:
                     ("AGRAVDOENC", "doenca_mental"), ("AGRAVDROGA", "drogas_ilicitas"), ("AGRAVTABAC", "tabagismo"),
                     ("BENEF_GOV", "beneficio_governo")]:
         X[nome] = sn(c)
-    X["outcome"] = sit.isin([2, 10]).astype(int)
+    X["outcome"] = sit.isin([2, 3, 9, 10] if desfavoravel else [2, 10]).astype(int)
     X["periodo"] = d["ANO_ARQUIVO"]  # ano do arquivo do DATASUS (NU_ANO tem casos antigos reabertos)
     return X.reset_index(drop=True)
 
@@ -340,6 +340,359 @@ TAREFAS = {
     "sivep_covid_obito_pediatrico": sivep_covid_obito_pediatrico,
     "sivep_influenza_obito_2024": sivep_influenza_obito_2024,
 }
+
+
+# ============================================================================= tarefas derivadas da revisao
+# Cada tarefa abaixo corresponde a um grupo de estudos da revisao (docs/04_busca) que usou dado
+# publico de nivel A; o comparador citado e o estudo ou repositorio que motivou a tarefa. A
+# definicao segue o comparador quando ele nao vaza; onde vazava, a variavel saiu e isso esta
+# dito na docstring.
+
+UF_COD = dict(zip(["11", "12", "13", "14", "15", "16", "17", "21", "22", "23", "24", "25", "26", "27", "28", "29",
+                   "31", "32", "33", "35", "41", "42", "43", "50", "51", "52", "53"],
+                  [1] * 7 + [2] * 9 + [3] * 4 + [4] * 3 + [5] * 4))
+
+
+def _sn(d, c, sim=1, nao=2):
+    """Campo sim/nao do SINAN: 1 = sim, 2 = nao, resto = desconhecido."""
+    return pd.to_numeric(_s(d, c), errors="coerce").map({sim: 1.0, nao: 0.0})
+
+
+def _demografia_sinan(d) -> pd.DataFrame:
+    X = pd.DataFrame(index=d.index)
+    X["idade"] = _idade_sinan(d["NU_IDADE_N"])
+    X["sexo_masc"] = _s(d, "CS_SEXO").map({"M": 1.0, "F": 0.0})
+    X["raca"] = pd.to_numeric(_s(d, "CS_RACA"), errors="coerce").where(lambda v: v.isin([1, 2, 3, 4, 5]))
+    X["escolaridade"] = pd.to_numeric(_s(d, "CS_ESCOL_N"), errors="coerce").where(lambda v: v.between(0, 8))
+    X["regiao"] = _s(d, "SG_UF_NOT").map(UF_COD).astype(float)
+    return X
+
+
+def sivep_srag_obito() -> pd.DataFrame:
+    """Obito entre internados por SRAG de qualquer etiologia, 2023, casos encerrados (cura ou
+    obito). Grupo de 4 estudos/repositorios (ex.: victorhjk/SRAG-MLP_DeepLearning,
+    odanielaugusto/sivep-gripe-fhe). Preditores da notificacao; sem resultado laboratorial,
+    UTI, ventilacao nem datas de desfecho. Validacao temporal: jan-ago -> set-dez."""
+    d = _sivep([2023])
+    ev = pd.to_numeric(d["EVOLUCAO"], errors="coerce")
+    d = d[(pd.to_numeric(d["HOSPITAL"], errors="coerce") == 1) & ev.isin([1, 2, 3])]
+    X = _preditores_sivep(d)
+    X["vacina_gripe"] = _sim_nao(d["VACINA"])
+    X["vacina_covid"] = _sim_nao(d["VACINA_COV"])
+    X = X[X["idade"].between(0, 110)]
+    X["outcome"] = ev.loc[X.index].isin([2, 3]).astype(int)
+    X["periodo"] = pd.to_datetime(d.loc[X.index, "DT_NOTIFIC"], errors="coerce").dt.to_period("M").astype(str)
+    return X.reset_index(drop=True)
+
+
+def _sinasc_completo():
+    d = pd.read_parquet(BRUTOS / "sinasc" / "sinasc_sp_completo.parquet")
+    for c in d.columns:
+        d[c] = d[c].astype(str)
+    return d
+
+
+def sinasc_prematuridade() -> pd.DataFrame:
+    """Nascimento prematuro (< 37 semanas), nascidos vivos de maes residentes em SP, 2019-2023
+    (Flipe-TI/premature-birth-predict, carolinetianeze/TCC-MBA). So variaveis conhecidas antes
+    do parto (as mesmas da tarefa de baixo peso). Validacao temporal: 2019-2022 -> 2023."""
+    d = _sinasc_completo()
+    sem = _num(d["SEMAGESTAC"], ign=(99,))
+    d = d[sem.between(20, 45)]
+    X = sinasc_baixo_peso_de(d)
+    X["outcome"] = (_num(d["SEMAGESTAC"], ign=(99,)) < 37).astype(int)
+    return X.reset_index(drop=True)
+
+
+def sinasc_anomalia_congenita() -> pd.DataFrame:
+    """Anomalia congenita registrada na declaracao de nascido vivo, SP 2019-2023 (KKoutou/
+    GNAM-Boost, thiagocunha1617/projeto-ia-malformacao-congenita, Alexandra-Stabach/
+    Dados_Massivos_TCC; Lilacs biblio-1705634). So variaveis pre-parto; idade gestacional, peso
+    e Apgar ficam de fora. Validacao temporal: 2019-2022 -> 2023."""
+    d = _sinasc_completo()
+    an = _num(d["IDANOMAL"], validos=[1, 2])
+    d = d[an.notna()]
+    X = sinasc_baixo_peso_de(d)
+    X["outcome"] = (_num(d["IDANOMAL"], validos=[1, 2]) == 1).astype(int)
+    return X.reset_index(drop=True)
+
+
+def sinasc_cesarea() -> pd.DataFrame:
+    """Parto cesareo vs. vaginal, SP 2019-2023 (SBC 46992, GuilhermeMBS/datasus-cesarean-risk).
+    Preditores pre-parto mais a apresentacao fetal. Ficam de fora o grupo de Robson e o campo
+    'cesarea antes do trabalho de parto', que contem o desfecho. Validacao: 2019-2022 -> 2023."""
+    d = _sinasc_completo()
+    parto = _num(d["PARTO"], validos=[1, 2])
+    d = d[parto.notna()]
+    X = sinasc_baixo_peso_de(d)
+    pres = _num(d["TPAPRESENT"], validos=[1, 2, 3])
+    X.insert(X.columns.get_loc("outcome"), "apresentacao", pres)
+    X["outcome"] = (_num(d["PARTO"], validos=[1, 2]) == 2).astype(int)
+    return X.reset_index(drop=True)
+
+
+def sinasc_apgar5_baixo() -> pd.DataFrame:
+    """Apgar no 5o minuto < 7, SP 2019-2023 (ReinaldoManoelFreitas/laura-health-ai). Predicao
+    no nascimento: pre-parto mais semanas de gestacao, sexo, apresentacao, tipo de parto e
+    inducao do trabalho de parto; peso e anomalia ficam de fora. Validacao: 2019-2022 -> 2023."""
+    d = _sinasc_completo()
+    ap = _num(d["APGAR5"], ign=(99,)).where(lambda v: v.between(0, 10))
+    d = d[ap.notna()]
+    X = sinasc_baixo_peso_de(d)
+    i = X.columns.get_loc("outcome")
+    for nome, v in [("semanas_gestacao", _num(d["SEMAGESTAC"], ign=(99,)).where(lambda v: v.between(20, 45))),
+                    ("sexo_masc", d["SEXO"].map({"1": 1.0, "M": 1.0, "2": 0.0, "F": 0.0})),
+                    ("apresentacao", _num(d["TPAPRESENT"], validos=[1, 2, 3])),
+                    ("cesarea", _num(d["PARTO"], validos=[1, 2]).map({1: 0.0, 2: 1.0})),
+                    ("trabalho_parto_induzido", _num(d["STTRABPART"], validos=[1, 2, 3]).map({1: 1.0, 2: 0.0, 3: 0.0}))]:
+        X.insert(i, nome, v)
+        i += 1
+    X["outcome"] = (_num(d["APGAR5"], ign=(99,)) < 7).astype(int)
+    return X.reset_index(drop=True)
+
+
+# SIH: Espirito Santo 2011-2012, todas as AIH tipo 1 de adultos. Diagnostico secundario fica de
+# fora de proposito (e preenchido na alta; ver a nota de vazamento da tarefa cardiovascular).
+def _sih_es():
+    d = pd.read_parquet(BRUTOS / "sih" / "sih_es_2011_2012.parquet")
+    for c in d.columns:
+        d[c] = d[c].astype(str).str.strip()
+    idade = _num(d["IDADE"], ign=())
+    return d[(d["IDENT"] == "1") & (d["COD_IDADE"] == "4") & idade.between(18, 110)]
+
+
+def _preditores_sih(d) -> pd.DataFrame:
+    X = pd.DataFrame(index=d.index)
+    X["idade"] = _num(d["IDADE"], ign=())
+    X["sexo_masc"] = d["SEXO"].map({"1": 1.0, "3": 0.0, "2": 0.0})
+    X["raca"] = _num(d["RACA_COR"], validos=[1, 2, 3, 4, 5], ign=(99,))
+    dx = d["DIAG_PRINC"].str.upper()
+    X["capitulo_cid"] = dx.str[0].map({l: i for i, l in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")}).astype(float)
+    X["dx_codigo"] = X["capitulo_cid"] * 100 + pd.to_numeric(dx.str[1:3], errors="coerce")  # numerico: so as arvores usam bem
+    X["urgencia"] = d["CAR_INT"].map(lambda v: 0.0 if v in ("01", "1") else (1.0 if v not in ("", "nan") else np.nan))
+    X["especialidade_leito"] = _num(d["ESPEC"], ign=())
+    proc = d["PROC_SOLIC"].str.zfill(10)
+    X["proc_grupo"] = pd.to_numeric(proc.str[:2], errors="coerce")
+    X["proc_subgrupo"] = pd.to_numeric(proc.str[:4], errors="coerce")
+    X["natureza_hospital"] = _num(d["NATUREZA"], ign=())
+    X["gestao_municipal"] = d["GESTAO"].map({"1": 0.0, "2": 1.0})
+    X["periodo"] = "20" + d["ARQUIVO"].str[4:6]
+    return X
+
+
+def _fecha(X, y):
+    X = X.copy()
+    p = X.pop("periodo")
+    X["outcome"] = y.astype(int)
+    X["periodo"] = p
+    return X.reset_index(drop=True)
+
+
+def sih_obito_hospitalar() -> pd.DataFrame:
+    """Obito hospitalar em internacoes de adultos, todas as causas, Espirito Santo 2011-2012
+    (9 estudos/repositorios: Martins 2010, pubmed 38422249, isalenert/Previsao-Mortalidade-SUS,
+    yihongz/triagem-baixo-risco-sus, entre outros). Preditores da admissao: idade, sexo, raca,
+    diagnostico principal, carater, especialidade do leito, procedimento solicitado e tipo do
+    hospital. Validacao temporal: 2011 -> 2012."""
+    d = _sih_es()
+    return _fecha(_preditores_sih(d), d["MORTE"] == "1")
+
+
+def sih_permanencia_prolongada() -> pd.DataFrame:
+    """Permanencia acima do percentil 90 de 2011 entre adultos que sairam vivos, ES 2011-2012
+    (alsfangelo/tcc-permanencia-hospitalar-datasus, que usou o p90 do treino). Mesmos
+    preditores da admissao. Validacao temporal: 2011 -> 2012."""
+    d = _sih_es()
+    d = d[d["MORTE"] != "1"]
+    dias = _num(d["DIAS_PERM"], ign=())
+    p90 = dias[d["ARQUIVO"].str[4:6] == "11"].quantile(0.9)
+    return _fecha(_preditores_sih(d), dias > p90)
+
+
+def sih_alto_custo() -> pd.DataFrame:
+    """Internacao de alto custo (valor total em dolar no percentil 95 de 2011 ou acima), adultos,
+    ES 2011-2012 (gustavocunhaa/preditor-sus-alto-custo). Mesmos preditores da admissao.
+    Validacao temporal: 2011 -> 2012."""
+    d = _sih_es()
+    us = pd.to_numeric(d["US_TOT"], errors="coerce")
+    p95 = us[d["ARQUIVO"].str[4:6] == "11"].quantile(0.95)
+    d, us = d[us.notna()], us[us.notna()]
+    return _fecha(_preditores_sih(d), us >= p95)
+
+
+def sih_obito_cancer_colo_utero() -> pd.DataFrame:
+    """Obito hospitalar em internacoes por cancer do colo do utero (C53), Sudeste 2011-2012
+    (pubmed 43021136, Audency/Predict-cervical-cancer-). Preditores da admissao disponiveis no
+    arquivo do Sudeste: idade, raca, subcategoria do C53, carater da internacao e UF.
+    Validacao temporal: 2011 -> 2012."""
+    d = pd.read_parquet(BRUTOS / "sih" / "sih_sudeste_2011_2012.parquet",
+                        columns=["DIAG_PRINC", "IDENT", "COD_IDADE", "IDADE", "RACA_COR", "CAR_INT", "MORTE", "ARQUIVO"])
+    d = d[d["DIAG_PRINC"].str.strip().str.upper().str.startswith("C53")]
+    dx = d["DIAG_PRINC"].str.strip().str.upper()
+    idade = _num(d["IDADE"], ign=())
+    m = (d["IDENT"] == "1") & (d["COD_IDADE"] == "4") & idade.between(18, 110) & dx.str.startswith("C53")
+    d, dx = d[m], dx[m]
+    X = pd.DataFrame(index=d.index)
+    X["idade"] = _num(d["IDADE"], ign=())
+    X["raca"] = _num(d["RACA_COR"], validos=[1, 2, 3, 4, 5], ign=(99,))
+    X["subcategoria"] = pd.to_numeric(dx.str[3:4], errors="coerce")
+    X["urgencia"] = d["CAR_INT"].str.strip().map(lambda v: 0.0 if v in ("01", "1") else (1.0 if v not in ("", "nan") else np.nan))
+    X["uf"] = d["ARQUIVO"].str[2:4].map({"SP": 1, "RJ": 2, "MG": 3, "ES": 4}).astype(float)
+    X["periodo"] = "20" + d["ARQUIVO"].str[4:6]
+    return _fecha(X, d["MORTE"].str.strip() == "1")
+
+
+ARB_SINTOMAS = ["FEBRE", "MIALGIA", "CEFALEIA", "EXANTEMA", "VOMITO", "NAUSEA", "DOR_COSTAS", "CONJUNTVIT", "ARTRITE",
+                "ARTRALGIA", "PETEQUIA_N", "LEUCOPENIA", "LACO", "DOR_RETRO", "DIABETES", "HEMATOLOG", "HEPATOPAT",
+                "RENAL", "HIPERTENSA", "ACIDO_PEPT", "AUTO_IMUNE"]
+
+
+def _arbo(d) -> pd.DataFrame:
+    X = _demografia_sinan(d)
+    X["gestante"] = _s(d, "CS_GESTANT").isin(["1", "2", "3", "4"]).astype(float)
+    X["mes_notificacao"] = pd.to_datetime(_s(d, "DT_NOTIFIC"), errors="coerce").dt.month.astype(float)
+    for c in ARB_SINTOMAS:
+        X[c.lower()] = _sn(d, c)
+    return X
+
+
+def _carrega_sinan(pasta):
+    d = pd.read_parquet(BRUTOS / pasta / f"{pasta}.parquet")
+    return d
+
+
+def sinan_dengue_confirmacao() -> pd.DataFrame:
+    """FORA DO BENCHMARK: o arquivo publico de dengue do DATASUS (DENGBR) nao traz os casos
+    descartados (CLASSI_FIN = 5), so provaveis, confirmados e inconclusivos; a coorte sai com
+    100% de eventos. Mantida aqui so para documentar a tentativa.
+
+    Dengue confirmada vs. descartada entre notificacoes encerradas por criterio
+    laboratorial, Brasil 2018-2019 (pubmed 38862945). Preditores da ficha na notificacao:
+    demografia, mes, sinais e sintomas, comorbidades e prova do laco; sem exames especificos,
+    sinais de alarme, hospitalizacao nem evolucao. Validacao temporal: 2018 -> 2019."""
+    d = _carrega_sinan("sinan_deng")
+    cl = pd.to_numeric(_s(d, "CLASSI_FIN"), errors="coerce")
+    d = d[(_s(d, "CRITERIO") == "1") & cl.isin([5, 10, 11, 12])]
+    X = _arbo(d)
+    X["periodo"] = "20" + d["ARQUIVO"].str[-2:]
+    return _fecha(X[X["idade"].notna()], pd.to_numeric(_s(d, "CLASSI_FIN"), errors="coerce").loc[X["idade"].notna()] != 5)
+
+
+def sinan_chikungunya_confirmacao() -> pd.DataFrame:
+    """Chikungunya confirmada vs. descartada entre notificacoes encerradas por criterio
+    laboratorial, Brasil 2016-2023 (pubmed 42051709; PPR1023438 compara dengue e chikungunya).
+    Mesmos preditores da tarefa de dengue. Validacao temporal: 2016-2020 -> 2021-2023."""
+    d = _carrega_sinan("sinan_chik")
+    cl = pd.to_numeric(_s(d, "CLASSI_FIN"), errors="coerce")
+    d = d[(_s(d, "CRITERIO") == "1") & cl.isin([5, 13])]
+    X = _arbo(d)
+    X["periodo"] = "20" + d["ARQUIVO"].str[-2:]
+    ok = X["idade"].notna()
+    return _fecha(X[ok], (pd.to_numeric(_s(d, "CLASSI_FIN"), errors="coerce") == 13)[ok])
+
+
+def sinan_chikungunya_obito() -> pd.DataFrame:
+    """Obito por chikungunya vs. cura entre casos confirmados que foram hospitalizados, Brasil
+    2016-2023 (PietroGolfeto/DataSUS-Chikungunya-ML). Obito por outra causa e em investigacao
+    ficam de fora. Preditores da notificacao. Validacao temporal: 2016-2020 -> 2021-2023."""
+    d = _carrega_sinan("sinan_chik")
+    ev = pd.to_numeric(_s(d, "EVOLUCAO"), errors="coerce")
+    d = d[(_s(d, "CLASSI_FIN") == "13") & (_s(d, "HOSPITALIZ") == "1") & ev.isin([1, 2])]
+    X = _arbo(d)
+    X["periodo"] = "20" + d["ARQUIVO"].str[-2:]
+    ok = X["idade"].notna()
+    return _fecha(X[ok], (pd.to_numeric(_s(d, "EVOLUCAO"), errors="coerce") == 2)[ok])
+
+
+def sinan_leptospirose_confirmacao() -> pd.DataFrame:
+    """Leptospirose confirmada vs. descartada entre casos suspeitos notificados, Brasil
+    2015-2024 (SBC 46802). Preditores da ficha: demografia, exposicoes de risco nos 30 dias
+    anteriores e sinais clinicos; sem exames, hospitalizacao, criterio nem evolucao.
+    Validacao temporal: 2015-2021 -> 2022-2024."""
+    d = _carrega_sinan("sinan_lept")
+    cl = _s(d, "CLASSI_FIN")
+    d = d[cl.isin(["1", "2"])]
+    X = _demografia_sinan(d)
+    X["mes_notificacao"] = pd.to_datetime(_s(d, "DT_NOTIFIC"), errors="coerce").dt.month.astype(float)
+    for c in ["ANT_CB_LAM", "ANT_CB_CRI", "ANT_CB_CAI", "ANT_CB_FOS", "ANT_CB_SIN", "ANT_CB_PLA", "ANT_CB_COR",
+              "ANT_CB_ROE", "ANT_CB_GRA", "ANT_CB_TER", "ANT_CB_LIX", "ANT_CB_OUT", "ANT_HUMANO", "ANT_ANIMAI",
+              "CLI_FEBRE", "CLI_MIALGI", "CLI_CEFALE", "CLI_PROST", "CLI_CONGES", "CLI_PANTUR", "CLI_VOMITO",
+              "CLI_DIARRE", "CLI_ICTERI", "CLI_RENAL", "CLI_RESPIR", "CLI_CARDIA", "CLI_HEMOPU", "CLI_HEMORR",
+              "CLI_MENING"]:
+        X[c.lower()] = _sn(d, c)
+    X["periodo"] = "20" + d["ARQUIVO"].str[-2:]
+    ok = X["idade"].notna()
+    return _fecha(X[ok], (_s(d, "CLASSI_FIN") == "1")[ok])
+
+
+def sinan_hanseniase_incapacidade() -> pd.DataFrame:
+    """Grau 2 de incapacidade fisica no diagnostico (marcador de diagnostico tardio) entre
+    casos novos avaliados, Brasil 2015-2023 (pubmed 40423361). Preditores do diagnostico:
+    demografia, numero de lesoes, nervos afetados, forma clinica, classificacao operacional,
+    modo de deteccao e baciloscopia. Validacao temporal: 2015-2020 -> 2021-2023."""
+    d = _carrega_sinan("sinan_hans")
+    av = pd.to_numeric(_s(d, "AVALIA_N"), errors="coerce")
+    d = d[(_s(d, "MODOENTR") == "1") & av.isin([0, 1, 2])]
+    X = _demografia_sinan(d)
+    X["n_lesoes"] = pd.to_numeric(_s(d, "NU_LESOES"), errors="coerce").where(lambda v: v.between(0, 500))
+    X["n_nervos"] = pd.to_numeric(_s(d, "NERVOSAFET"), errors="coerce").where(lambda v: v.between(0, 50))
+    X["forma_clinica"] = pd.to_numeric(_s(d, "FORMACLINI"), errors="coerce").where(lambda v: v.isin([1, 2, 3, 4, 5]))
+    X["multibacilar"] = pd.to_numeric(_s(d, "CLASSOPERA"), errors="coerce").map({1: 0.0, 2: 1.0})
+    X["modo_deteccao"] = pd.to_numeric(_s(d, "MODODETECT"), errors="coerce").where(lambda v: v.isin([1, 2, 3, 4, 5]))
+    X["baciloscopia"] = pd.to_numeric(_s(d, "BACILOSCOP"), errors="coerce").where(lambda v: v.isin([1, 2, 3]))
+    X["periodo"] = "20" + d["ARQUIVO"].str[-2:]
+    ok = X["idade"].notna()
+    return _fecha(X[ok], (pd.to_numeric(_s(d, "AVALIA_N"), errors="coerce") == 2)[ok])
+
+
+def sinan_transtorno_mental_afastamento() -> pd.DataFrame:
+    """Afastamento do trabalho entre notificacoes de transtorno mental relacionado ao trabalho,
+    Brasil 2006-2022 (pubmed 42800406, PPR1137044, SBC 42779). Preditores da notificacao:
+    demografia, situacao no mercado de trabalho, tempo na ocupacao, terceirizacao, grupo do
+    diagnostico (CID F) e uso de alcool, psicofarmacos, drogas e tabaco. Ficam de fora as
+    demais condutas (CAT, encaminhamento ao CAPS, afastamento do agente) e a evolucao.
+    Validacao temporal: 2006-2018 -> 2019-2022."""
+    d = _carrega_sinan("sinan_ment")
+    d = d[_s(d, "AFAST_TRAB").isin(["1", "2"])]
+    X = _demografia_sinan(d)
+    X["situacao_trabalho"] = pd.to_numeric(_s(d, "SIT_TRAB"), errors="coerce").where(lambda v: v.between(1, 10))
+    n, tp = pd.to_numeric(_s(d, "NUTEMPO"), errors="coerce"), pd.to_numeric(_s(d, "TPTEMPO"), errors="coerce")
+    X["anos_na_ocupacao"] = np.select([tp == 4, tp == 3, tp == 2, tp == 1], [n, n / 12, n / 365.25, n / 8766.0],
+                                      default=np.nan)
+    X["terceirizado"] = _sn(d, "TERCEIRIZA")
+    X["grupo_cid_f"] = pd.to_numeric(_s(d, "DIAG_ESP").str.upper().str.extract(r"^F(\d)")[0], errors="coerce")
+    for c, nome in [("ALCOOL", "alcool"), ("PSICO_FARM", "psicofarmaco"), ("DROGAS", "drogas"), ("FUMA", "tabaco")]:
+        X[nome] = _sn(d, c)
+    X["periodo"] = "20" + d["ARQUIVO"].str[-2:]
+    ok = X["idade"].notna()
+    return _fecha(X[ok], (_s(d, "AFAST_TRAB") == "1")[ok])
+
+
+def sinan_tb_desfecho_desfavoravel() -> pd.DataFrame:
+    """Desfecho desfavoravel (abandono, abandono primario, obito por TB ou falencia) vs. cura,
+    mesma coorte e preditores da tarefa de abandono (pubmed 41360481, PPR1078619). Obito por
+    outra causa, transferencia, mudanca de diagnostico e TB resistente ficam de fora.
+    Validacao temporal: 2015-2019 -> 2020-2022."""
+    return sinan_tb_abandono(desfavoravel=True)
+
+
+TAREFAS.update({
+    "sinan_tb_desfecho_desfavoravel": sinan_tb_desfecho_desfavoravel,
+    "sivep_srag_obito": sivep_srag_obito,
+    "sinasc_prematuridade": sinasc_prematuridade,
+    "sinasc_anomalia_congenita": sinasc_anomalia_congenita,
+    "sinasc_cesarea": sinasc_cesarea,
+    "sinasc_apgar5_baixo": sinasc_apgar5_baixo,
+    "sih_obito_hospitalar": sih_obito_hospitalar,
+    "sih_permanencia_prolongada": sih_permanencia_prolongada,
+    "sih_alto_custo": sih_alto_custo,
+    "sih_obito_cancer_colo_utero": sih_obito_cancer_colo_utero,
+    "sinan_chikungunya_confirmacao": sinan_chikungunya_confirmacao,
+    "sinan_chikungunya_obito": sinan_chikungunya_obito,
+    "sinan_leptospirose_confirmacao": sinan_leptospirose_confirmacao,
+    "sinan_hanseniase_incapacidade": sinan_hanseniase_incapacidade,
+    "sinan_transtorno_mental_afastamento": sinan_transtorno_mental_afastamento,
+})
 
 
 def constroi(nomes=None) -> pd.DataFrame:
